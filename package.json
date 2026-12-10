@@ -1,0 +1,53 @@
+{
+  "name": "lit_club_website",
+  "version": "1.0.0",
+  "description": "New Horizon College of Engineering Literary Club Production Website",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "vite build --config vite.config.mjs",
+    "seed": "node server/db/seed.js",
+    "dev:server": "nodemon server/index.js",
+    "dev:client": "vite --config vite.config.mjs",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\""
+  },
+  "keywords": [
+    "nhce",
+    "literary-club",
+    "zine",
+    "scrapbook",
+    "fullstack"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "gsap": "^3.15.0",
+    "jsonwebtoken": "^9.0.3",
+    "lenis": "^1.3.26",
+    "lucide-react": "^1.47.0",
+    "multer": "^2.4.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^7.18.4",
+    "slugify": "^1.6.9",
+    "sqlite3": "^6.0.1",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.6.1",
+    "concurrently": "^10.0.5",
+    "nodemon": "^3.1.14",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.0"
+  }
+}
