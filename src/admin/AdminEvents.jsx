@@ -21,7 +21,7 @@ export const AdminEvents = () => {
     title: '',
     date_start: '',
     date_end: '',
-    year: 2025,
+    year: 2026,
     category: 'Debate',
     venue: '',
     short_description: '',
@@ -109,7 +109,7 @@ export const AdminEvents = () => {
       title: '',
       date_start: '',
       date_end: '',
-      year: 2025,
+      year: 2026,
       category: 'Debate',
       venue: '',
       short_description: '',
@@ -463,14 +463,19 @@ export const AdminEvents = () => {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 uppercase mb-1">Year Timeline *</label>
-                  <input
-                    type="number"
+                  <label className="block font-bold text-slate-700 uppercase mb-1">Academic Year *</label>
+                  <select
                     required
-                    className="w-full px-3 py-2 border border-slate-300 rounded"
+                    className="w-full px-3 py-2 border border-slate-300 rounded font-medium"
                     value={formData.year}
                     onChange={(e) => setFormData({ ...formData, year: parseInt(e.target.value, 10) })}
-                  />
+                  >
+                    {[2027, 2026, 2025, 2024, 2023, 2022].map((yr) => (
+                      <option key={yr} value={yr}>
+                        {yr} - {yr + 1}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

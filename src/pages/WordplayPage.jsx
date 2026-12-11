@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
@@ -11,6 +12,7 @@ const KEYBOARD_ROWS = [
 ];
 
 export const WordplayPage = () => {
+  const navigate = useNavigate();
   const { addToast } = useToast();
   const { user } = useAuth();
 
@@ -134,6 +136,16 @@ export const WordplayPage = () => {
       player_name: cleanName,
       player_usn: cleanUsn
     }).catch(() => {});
+  };
+
+  const handleCancelIdentity = () => {
+    if (playerName && playerUsn) {
+      setShowIdentityModal(false);
+    } else if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
   };
 
   const startTimerIfNeeded = async () => {
@@ -707,7 +719,7 @@ export const WordplayPage = () => {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Mahin Kalra"
+                  placeholder="Enter your full name"
                   value={inputName}
                   onChange={(e) => setInputName(e.target.value)}
                   className="w-full px-3.5 py-2.5 bg-white border-2 border-[#111111] font-mono text-sm text-[#111111] shadow-[2px_2px_0px_#111111] focus:outline-none focus:bg-[#FFFDE6]"
@@ -722,17 +734,24 @@ export const WordplayPage = () => {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. 1NH25AI011-T"
+                  placeholder="Enter your USN"
                   value={inputUsn}
                   onChange={(e) => setInputUsn(e.target.value.toUpperCase())}
                   className="w-full px-3.5 py-2.5 bg-white border-2 border-[#111111] font-mono text-sm text-[#111111] shadow-[2px_2px_0px_#111111] focus:outline-none focus:bg-[#FFFDE6] uppercase tracking-wider"
                 />
               </div>
 
-              <div className="pt-2 flex gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={handleCancelIdentity}
+                  className="sm:w-1/3 py-3 bg-white hover:bg-[#EBDCBF] text-[#111111] font-mono text-xs uppercase font-black border-2 border-[#111111] shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 transition-all text-center"
+                >
+                  CANCEL
+                </button>
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#F5B800] hover:bg-[#00B4E6] hover:text-white text-[#111111] font-mono text-xs uppercase font-black border-2 border-[#111111] shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 transition-all text-center"
+                  className="sm:flex-1 py-3 bg-[#F5B800] hover:bg-[#00B4E6] hover:text-white text-[#111111] font-mono text-xs uppercase font-black border-2 border-[#111111] shadow-[4px_4px_0px_#111111] active:translate-x-0.5 active:translate-y-0.5 transition-all text-center"
                 >
                   START GUESSING WORDS →
                 </button>

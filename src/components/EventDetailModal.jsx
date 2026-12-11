@@ -14,7 +14,7 @@ export const EventDetailModal = ({ event, onClose }) => {
               {event.category || 'EVENT'}
             </span>
             <span className="font-mono text-xs text-slate-300 font-semibold">
-              YEAR {event.year || 2025}
+              {event.year ? `${event.year} - ${Number(event.year) + 1}` : '2026 - 2027'}
             </span>
           </div>
           <button

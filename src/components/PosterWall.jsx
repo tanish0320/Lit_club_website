@@ -24,6 +24,11 @@ export const PosterWall = ({ onSelectEvent }) => {
   };
 
   const years = ['ALL', '2026', '2025', '2024', '2023'];
+  const formatAcademicYear = (y) => {
+    if (!y || y === 'ALL') return 'ALL';
+    const num = Number(y);
+    return Number.isNaN(num) ? String(y) : `${num} - ${num + 1}`;
+  };
 
   return (
     <section className="w-full px-4 sm:px-6 lg:px-8 py-24 lg:py-32 bg-[#EBDCBF] border-y-2 border-[#111111] relative">
@@ -48,20 +53,20 @@ export const PosterWall = ({ onSelectEvent }) => {
           </div>
 
           {/* Year Timeline Milestone Switcher */}
-          <div className="flex items-center p-1.5 bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111]" id="timeline-controls">
+          <div className="flex flex-wrap items-center p-1.5 bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111]" id="timeline-controls">
             {years.map((y) => {
               const isActive = selectedYear === y;
               return (
                 <button
                   key={y}
                   onClick={() => setSelectedYear(y)}
-                  className={`px-4 py-2 font-mono text-xs font-extrabold uppercase transition-all ${
+                  className={`px-3.5 py-2 font-mono text-xs font-extrabold uppercase whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-[#E53A27] text-white shadow-[2px_2px_0px_#111111] border border-[#111111]'
                       : 'hover:bg-[#EBDCBF] text-[#111111]'
                   }`}
                 >
-                  {y}
+                  {formatAcademicYear(y)}
                 </button>
               );
             })}
@@ -76,7 +81,7 @@ export const PosterWall = ({ onSelectEvent }) => {
         ) : events.length === 0 ? (
           <div className="text-center py-16 p-10 bg-white border-2 border-[#111111] shadow-[6px_6px_0px_#111111]">
             <p className="font-serif text-2xl uppercase font-bold text-[#111111]">
-              No published events recorded for {selectedYear} yet.
+              No published events recorded for {formatAcademicYear(selectedYear)} yet.
             </p>
             <p className="font-sans text-base text-[#5c403f] mt-2">
               Check back soon as campus directors update the official lineup!
@@ -135,7 +140,7 @@ export const PosterWall = ({ onSelectEvent }) => {
                           📍 {ev.venue}
                         </span>
                         <span className="font-mono text-[11px] text-[#5c403f] font-bold">
-                          • {ev.year}
+                          • {formatAcademicYear(ev.year)}
                         </span>
                       </div>
                       <h3 className="font-serif text-xl sm:text-2xl font-black tracking-tight uppercase leading-tight text-[#111111] group-hover:text-[#E53A27] transition-colors">

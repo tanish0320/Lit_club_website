@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
+import { Calendar, MapPin, Layers, Trophy } from 'lucide-react';
 
 export const NHMUNSection = () => {
   const [nhmunData, setNhmunData] = useState(null);
@@ -59,9 +60,56 @@ export const NHMUNSection = () => {
             <h2 className="font-serif text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none font-black">
               NHMUN <span className="text-[#00B4E6] font-serif italic block sm:inline">COMMAND CENTER</span>
             </h2>
-            <p className="font-sans text-base text-slate-300 max-w-2xl leading-relaxed mt-4">
+            <p className="font-sans text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed mt-5">
               {nhmunData?.description || 'New Horizon Model United Nations is an arena of diplomatic consensus and strategic crisis resolution. Explore committees, agendas, and background guides.'}
             </p>
+
+            {/* Structured Conference Facts Strip */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl">
+              {secretariat.dates && (
+                <div className="px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 shadow-[3px_3px_0px_#00B4E6]">
+                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#00B4E6] font-bold">
+                    <Calendar className="w-3.5 h-3.5" /> Dates
+                  </span>
+                  <span className="block font-mono text-xs font-extrabold text-white mt-1">
+                    {secretariat.dates}
+                  </span>
+                </div>
+              )}
+
+              {secretariat.venue && (
+                <div className="px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 shadow-[3px_3px_0px_#FF4D97]">
+                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#FF4D97] font-bold">
+                    <MapPin className="w-3.5 h-3.5" /> Venue
+                  </span>
+                  <span className="block font-mono text-xs font-extrabold text-white mt-1">
+                    {secretariat.venue}
+                  </span>
+                </div>
+              )}
+
+              {commList.length > 0 && (
+                <div className="px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 shadow-[3px_3px_0px_#ffffff]">
+                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-300 font-bold">
+                    <Layers className="w-3.5 h-3.5" /> Committees
+                  </span>
+                  <span className="block font-mono text-xs font-extrabold text-white mt-1">
+                    {commList.map((c) => c.code).join(' • ')}
+                  </span>
+                </div>
+              )}
+
+              {secretariat.bestDelegation && (
+                <div className="px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 shadow-[3px_3px_0px_#F5B800]">
+                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#F5B800] font-bold">
+                    <Trophy className="w-3.5 h-3.5" /> Best Delegation
+                  </span>
+                  <span className="block font-mono text-xs font-extrabold text-[#F5B800] mt-1">
+                    {secretariat.bestDelegation}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
           {nhmunData?.hero_media_url && (

@@ -13,6 +13,7 @@ import { EventsPage } from './pages/EventsPage';
 import { InitiumPage } from './pages/InitiumPage';
 import { NHMUNPage } from './pages/NHMUNPage';
 import { LiteraryWallPage } from './pages/LiteraryWallPage';
+import { AchievementsPage } from './pages/AchievementsPage';
 import { PeoplePage } from './pages/PeoplePage';
 import { GalleryPage } from './pages/GalleryPage';
 import { WordplayPage } from './pages/WordplayPage';
@@ -25,6 +26,7 @@ import { AdminEvents } from './admin/AdminEvents';
 import { AdminInitium } from './admin/AdminInitium';
 import { AdminNHMUN } from './admin/AdminNHMUN';
 import { AdminLiteraryWall } from './admin/AdminLiteraryWall';
+import { AdminAchievements } from './admin/AdminAchievements';
 import { AdminCommittee } from './admin/AdminCommittee';
 import { AdminGallery } from './admin/AdminGallery';
 import { AdminMedia } from './admin/AdminMedia';
@@ -121,6 +123,8 @@ function AppContent() {
           <Route path="/nhmun/:slug" element={<NHMUNPage />} />
           <Route path="/literary-wall" element={<LiteraryWallPage />} />
           <Route path="/literary-wall/:slug" element={<LiteraryWallPage />} />
+          <Route path="/achievements" element={<AchievementsPage />} />
+          <Route path="/committee" element={<PeoplePage />} />
           <Route path="/people" element={<PeoplePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/wordplay" element={<WordplayPage />} />
@@ -132,6 +136,7 @@ function AppContent() {
           <Route path="/admin/initium" element={<ProtectedAdminRoute><AdminInitium /></ProtectedAdminRoute>} />
           <Route path="/admin/nhmun" element={<ProtectedAdminRoute><AdminNHMUN /></ProtectedAdminRoute>} />
           <Route path="/admin/literary-wall" element={<ProtectedAdminRoute><AdminLiteraryWall /></ProtectedAdminRoute>} />
+          <Route path="/admin/achievements" element={<ProtectedAdminRoute><AdminAchievements /></ProtectedAdminRoute>} />
           <Route path="/admin/committee" element={<ProtectedAdminRoute><AdminCommittee /></ProtectedAdminRoute>} />
           <Route path="/admin/gallery" element={<ProtectedAdminRoute><AdminGallery /></ProtectedAdminRoute>} />
           <Route path="/admin/media" element={<ProtectedAdminRoute><AdminMedia /></ProtectedAdminRoute>} />

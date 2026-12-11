@@ -32,7 +32,7 @@ const seed = async () => {
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           1,
-          'OFFICIAL STUDENT COLLECTIVE // 2024-2026',
+          'OFFICIAL STUDENT COLLECTIVE // 2026-2027',
           'LITERARY CLUB',
           'Words expressed, Emotions embraced, Literature revolutionised.',
           'NO BORING ESSAYS. NO POLITE SILENCE.',

@@ -17,6 +17,7 @@ const homepageRoutes = require('./routes/homepage');
 const announcementsRoutes = require('./routes/announcements');
 const auditLogRoutes = require('./routes/auditLog');
 const wordplayRoutes = require('./routes/wordplay');
+const achievementsRoutes = require('./routes/achievements');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -46,6 +47,7 @@ app.use('/api/homepage', homepageRoutes);
 app.use('/api/announcements', announcementsRoutes);
 app.use('/api/audit-logs', auditLogRoutes);
 app.use('/api/wordplay', wordplayRoutes);
+app.use('/api/achievements', achievementsRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

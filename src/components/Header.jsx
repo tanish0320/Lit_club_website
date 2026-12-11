@@ -13,8 +13,9 @@ export const Header = () => {
     { label: 'EVENTS', path: '/events' },
     { label: 'INITIUM', path: '/initium' },
     { label: 'NHMUN', path: '/nhmun' },
+    { label: 'ACHIEVEMENTS', path: '/achievements' },
     { label: 'LITERARY WALL', path: '/literary-wall' },
-    { label: 'CLUB MEMBERS', path: '/people' },
+    { label: 'COMMITTEE', path: '/committee' },
     { label: 'GALLERY', path: '/gallery' },
     { label: 'WORDPLAY', path: '/wordplay' }
   ];
@@ -46,14 +47,16 @@ export const Header = () => {
         </Link>
 
         {/* CENTER: Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-2">
+        <nav className="hidden xl:flex items-center gap-1">
           {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
+            const isActive =
+              location.pathname === item.path ||
+              (item.path === '/committee' && location.pathname === '/people');
             return (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`px-2.5 py-2 font-mono text-xs uppercase font-extrabold tracking-wider whitespace-nowrap transition-all ${
+                className={`px-2 py-2 font-mono text-[11px] uppercase font-extrabold tracking-wide whitespace-nowrap transition-all ${
                   isActive
                     ? 'bg-[#E53A27] text-white shadow-[2px_2px_0px_#111111] border-2 border-[#111111]'
                     : 'text-[#111111] hover:bg-[#EBDCBF] hover:text-[#E53A27] rounded-none'
@@ -87,7 +90,9 @@ export const Header = () => {
         <div className="xl:hidden bg-[#FAF3E0] border-b-2 border-[#111111] px-6 py-6 shadow-2xl space-y-4 animate-fadeIn">
           <div className="grid grid-cols-2 gap-2.5">
             {navItems.map((item) => {
-              const isActive = location.pathname === item.path;
+              const isActive =
+                location.pathname === item.path ||
+                (item.path === '/committee' && location.pathname === '/people');
               return (
                 <Link
                   key={item.path}

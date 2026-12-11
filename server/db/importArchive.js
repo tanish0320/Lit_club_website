@@ -513,7 +513,7 @@ async function run() {
       `UPDATE nhmun_editions SET title = ?, description = ?, hero_media_url = ?, secretariat_info_json = ?, status = 'published', updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
       [
         'NHMUN 2025',
-        'Held on 7th & 8th April 2025 at NHCE Campus (MBA Block), New Horizon Model United Nations 2025 brought delegates from across Bengaluru together to debate national and international crises across AIPPM, UNHRC, and UNSC. Best Delegation: CMRIT.',
+        'New Horizon Model United Nations 2025 convened student delegates from across Bengaluru for two days of high-stakes diplomacy, policy negotiation, and crisis resolution.',
         nhmunPoster,
         nhmunSecretariat,
         nhmunId
@@ -524,7 +524,7 @@ async function run() {
       `INSERT INTO nhmun_editions (title, year, description, hero_media_url, secretariat_info_json, status)
        VALUES ('NHMUN 2025', 2025, ?, ?, ?, 'published')`,
       [
-        'Held on 7th & 8th April 2025 at NHCE Campus (MBA Block), New Horizon Model United Nations 2025 brought delegates from across Bengaluru together to debate national and international crises across AIPPM, UNHRC, and UNSC. Best Delegation: CMRIT.',
+        'New Horizon Model United Nations 2025 convened student delegates from across Bengaluru for two days of high-stakes diplomacy, policy negotiation, and crisis resolution.',
         nhmunPoster,
         nhmunSecretariat
       ]

@@ -218,3 +218,22 @@ CREATE TABLE IF NOT EXISTS word_guesses (
   FOREIGN KEY (game_id) REFERENCES word_games(id) ON DELETE CASCADE
 );
 
+-- Club Achievements Table
+CREATE TABLE IF NOT EXISTS achievements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  award_title TEXT NOT NULL DEFAULT 'Winner',
+  event_name TEXT,
+  recipients TEXT NOT NULL,
+  academic_year TEXT NOT NULL DEFAULT '2026 - 2027',
+  achievement_date TEXT,
+  category TEXT NOT NULL DEFAULT 'Debate',
+  description TEXT NOT NULL,
+  image_url TEXT,
+  is_featured INTEGER DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published', -- 'published' or 'draft'
+  display_order INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+

@@ -38,10 +38,10 @@ export const HeroSection = ({ homepageData }) => {
         <div className="hero-overline inline-flex items-center gap-2.5 px-4 py-1.5 bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111] -rotate-1 mb-8">
           <span className="w-2.5 h-2.5 rounded-full bg-[#E53A27] animate-ping" />
           <span className="font-mono text-xs uppercase text-[#111111] tracking-wider font-bold">
-            {homepageData?.hero_overline || 'OFFICIAL STUDENT COLLECTIVE // 2024-2025'}
+            {homepageData?.hero_overline || 'OFFICIAL STUDENT COLLECTIVE // 2026-2027'}
           </span>
           <span className="px-2 py-0.5 bg-[#E53A27] text-white font-mono text-[10px] font-bold">
-            VOL. 09
+            VOL. 04
           </span>
         </div>
 
