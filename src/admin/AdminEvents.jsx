@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
 import { EventDetailModal } from '../components/EventDetailModal';
-import { Plus, Edit, Copy, Trash2, CheckCircle, Clock, Eye, Upload, Check, Loader2, Image as ImageIcon, FileText } from 'lucide-react';
+import { Plus, Edit, Copy, Trash2, CheckCircle, Clock, Eye, Upload, Check, Loader2, Image as ImageIcon, FileText, ArrowUp, ArrowDown } from 'lucide-react';
 
 export const AdminEvents = () => {
   const [events, setEvents] = useState([]);
@@ -14,8 +14,11 @@ export const AdminEvents = () => {
 
   // Drag & Drop / Upload State
   const [uploading, setUploading] = useState(false);
+  const [uploadingPdf, setUploadingPdf] = useState(false);
   const [dragActive, setDragActive] = useState(false);
+  const [selectedYearFilter, setSelectedYearFilter] = useState('ALL');
   const fileInputRef = useRef(null);
+  const pdfInputRef = useRef(null);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -79,6 +82,61 @@ export const AdminEvents = () => {
       setUploading(false);
     }
   };
+
+  // Upload Report PDF helper
+  const handlePdfUpload = async (file) => {
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      addToast('Please upload a PDF file (.pdf)', 'error');
+      return;
+    }
+
+    setUploadingPdf(true);
+    try {
+      const dataForm = new FormData();
+      dataForm.append('file', file);
+      dataForm.append('alt_text', `Event Report PDF: ${formData.title || 'Event'}`);
+
+      const res = await api.upload('/api/media/upload', dataForm);
+      if (res && res.media && res.media.url) {
+        setFormData((prev) => ({ ...prev, report_pdf_url: res.media.url }));
+        addToast('Event report PDF uploaded successfully!', 'success');
+      }
+    } catch (err) {
+      console.error('PDF upload error:', err);
+      addToast(err.message || 'PDF upload failed', 'error');
+    } finally {
+      setUploadingPdf(false);
+    }
+  };
+
+  // Move event up/down within its academic year
+  const handleReorder = async (ev, direction) => {
+    const yearGroup = events.filter((item) => item.year === ev.year);
+    const idx = yearGroup.findIndex((item) => item.id === ev.id);
+    const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+    if (idx < 0 || targetIdx < 0 || targetIdx >= yearGroup.length) return;
+
+    const reordered = [...yearGroup];
+    [reordered[idx], reordered[targetIdx]] = [reordered[targetIdx], reordered[idx]];
+
+    try {
+      await Promise.all(
+        reordered.map((item, i) =>
+          api.put(`/api/events/${item.id}`, { display_order: i + 1 })
+        )
+      );
+      addToast('Event order updated', 'success');
+      loadEvents();
+    } catch (err) {
+      addToast('Failed to reorder events', 'error');
+    }
+  };
+
+  const availableYears = ['ALL', ...Array.from(new Set(events.map((e) => String(e.year)))).sort((a, b) => Number(b) - Number(a))];
+  const visibleEvents = selectedYearFilter === 'ALL'
+    ? events
+    : events.filter((e) => String(e.year) === selectedYearFilter);
 
   // Drag & Drop Handlers
   const handleDragOver = (e) => {
@@ -201,17 +259,35 @@ export const AdminEvents = () => {
   return (
     <div className="space-y-6">
       {/* Action Header */}
-      <div className="flex items-center justify-between bg-white p-4 border border-slate-200 rounded-lg shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 border border-slate-200 rounded-lg shadow-sm">
         <div>
           <h3 className="font-bold text-base text-slate-900">Events Management</h3>
-          <p className="text-xs text-slate-500">Create events, upload posters, write dossiers/summaries, and publish</p>
+          <p className="text-xs text-slate-500">Create events, upload posters &amp; report PDFs, and reorder within each academic year</p>
         </div>
-        <button
-          onClick={openCreateModal}
-          className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white font-bold text-xs rounded hover:bg-slate-800 transition-colors shadow-sm"
-        >
-          <Plus className="w-4 h-4" /> Create New Event
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded border border-slate-200">
+            {availableYears.map((yr) => (
+              <button
+                key={yr}
+                type="button"
+                onClick={() => setSelectedYearFilter(yr)}
+                className={`px-2.5 py-1 text-[11px] font-mono font-bold rounded transition-colors ${
+                  selectedYearFilter === yr
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-600 hover:bg-white'
+                }`}
+              >
+                {yr === 'ALL' ? 'ALL' : `${yr}-${Number(yr) + 1}`}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={openCreateModal}
+            className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white font-bold text-xs rounded hover:bg-slate-800 transition-colors shadow-sm"
+          >
+            <Plus className="w-4 h-4" /> Create New Event
+          </button>
+        </div>
       </div>
 
       {/* Events Table */}
@@ -228,6 +304,7 @@ export const AdminEvents = () => {
                   <th className="py-3 px-4">Poster</th>
                   <th className="py-3 px-4">Event Title</th>
                   <th className="py-3 px-4">Category</th>
+                  <th className="py-3 px-4">Academic Year</th>
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-4">Venue</th>
                   <th className="py-3 px-4">Status</th>
@@ -235,7 +312,10 @@ export const AdminEvents = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {events.map((ev) => (
+                {visibleEvents.map((ev) => {
+                  const yearGroup = events.filter((item) => item.year === ev.year);
+                  const posInYear = yearGroup.findIndex((item) => item.id === ev.id);
+                  return (
                   <tr key={ev.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-2.5 px-4">
                       {ev.poster_url ? (
@@ -275,6 +355,9 @@ export const AdminEvents = () => {
                         {ev.category}
                       </span>
                     </td>
+                    <td className="py-3 px-4 font-mono text-slate-700 whitespace-nowrap">
+                      {ev.year} - {Number(ev.year) + 1}
+                    </td>
                     <td className="py-3 px-4 font-mono text-slate-600">{ev.date_start}</td>
                     <td className="py-3 px-4 text-slate-600 max-w-[150px] truncate">{ev.venue}</td>
                     <td className="py-3 px-4">
@@ -290,7 +373,23 @@ export const AdminEvents = () => {
                         {ev.status.toUpperCase()}
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-right space-x-1.5">
+                    <td className="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                      <button
+                        onClick={() => handleReorder(ev, 'up')}
+                        disabled={posInYear <= 0}
+                        title="Move Up in Academic Year"
+                        className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded disabled:opacity-30 disabled:cursor-not-allowed"
+                      >
+                        <ArrowUp className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleReorder(ev, 'down')}
+                        disabled={posInYear >= yearGroup.length - 1}
+                        title="Move Down in Academic Year"
+                        className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded disabled:opacity-30 disabled:cursor-not-allowed"
+                      >
+                        <ArrowDown className="w-4 h-4" />
+                      </button>
                       <button
                         onClick={() => setSelectedPreviewEvent(ev)}
                         title="View Poster & Dossier Summary"
@@ -321,7 +420,8 @@ export const AdminEvents = () => {
                       </button>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -491,6 +591,8 @@ export const AdminEvents = () => {
                     <option value="Quiz">Quiz</option>
                     <option value="Writing">Writing</option>
                     <option value="Open Mic">Open Mic</option>
+                    <option value="Activity">Activity</option>
+                    <option value="Design">Design</option>
                     <option value="Flagship Fest">Flagship Fest</option>
                   </select>
                 </div>
@@ -553,14 +655,36 @@ export const AdminEvents = () => {
                 </div>
 
                 <div className="col-span-2">
-                  <label className="block font-bold text-slate-700 uppercase mb-1">Official Event Report PDF URL</label>
-                  <input
-                    type="text"
-                    placeholder="/uploads/turncoat-report.pdf"
-                    className="w-full px-3 py-2 border border-slate-300 rounded font-mono text-xs"
-                    value={formData.report_pdf_url}
-                    onChange={(e) => setFormData({ ...formData, report_pdf_url: e.target.value })}
-                  />
+                  <label className="block font-bold text-slate-700 uppercase mb-1">Official Event Report PDF</label>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      ref={pdfInputRef}
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          handlePdfUpload(e.target.files[0]);
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => pdfInputRef.current?.click()}
+                      disabled={uploadingPdf}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-900 text-white font-bold rounded hover:bg-slate-800 transition-colors shrink-0 disabled:opacity-50"
+                    >
+                      {uploadingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                      <span>{uploadingPdf ? 'Uploading PDF...' : 'Upload PDF'}</span>
+                    </button>
+                    <input
+                      type="text"
+                      placeholder="/uploads/event-report.pdf"
+                      className="flex-1 px-3 py-2 border border-slate-300 rounded font-mono text-xs"
+                      value={formData.report_pdf_url}
+                      onChange={(e) => setFormData({ ...formData, report_pdf_url: e.target.value })}
+                    />
+                  </div>
                 </div>
 
                 <div className="col-span-2">
@@ -570,6 +694,17 @@ export const AdminEvents = () => {
                     className="w-full px-3 py-2 border border-slate-300 rounded font-mono"
                     value={formData.rules}
                     onChange={(e) => setFormData({ ...formData, rules: e.target.value })}
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-slate-700 uppercase mb-1">Display Order (0 = Auto-append)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    className="w-full px-3 py-2 border border-slate-300 rounded font-mono"
+                    value={formData.display_order}
+                    onChange={(e) => setFormData({ ...formData, display_order: parseInt(e.target.value, 10) || 0 })}
                   />
                 </div>
 

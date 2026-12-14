@@ -230,6 +230,7 @@ CREATE TABLE IF NOT EXISTS achievements (
   category TEXT NOT NULL DEFAULT 'Debate',
   description TEXT NOT NULL,
   image_url TEXT,
+  report_pdf_url TEXT,
   is_featured INTEGER DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'published', -- 'published' or 'draft'
   display_order INTEGER DEFAULT 0,

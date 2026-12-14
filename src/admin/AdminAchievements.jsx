@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
-import { Plus, Edit, Trash2, CheckCircle, Clock, Upload, Check, Loader2, Trophy, Star } from 'lucide-react';
+import { Plus, Edit, Trash2, CheckCircle, Clock, Upload, Check, Loader2, Trophy, Star, FileText, ArrowUp, ArrowDown } from 'lucide-react';
 
 const ACADEMIC_YEAR_OPTIONS = [
   '2027 - 2028',
@@ -20,7 +20,9 @@ export const AdminAchievements = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadingPdf, setUploadingPdf] = useState(false);
   const fileInputRef = useRef(null);
+  const pdfInputRef = useRef(null);
   const { addToast } = useToast();
 
   const [formData, setFormData] = useState({
@@ -33,6 +35,7 @@ export const AdminAchievements = () => {
     category: 'Debate',
     description: '',
     image_url: '',
+    report_pdf_url: '',
     is_featured: false,
     status: 'published',
     display_order: 0
@@ -78,6 +81,52 @@ export const AdminAchievements = () => {
     }
   };
 
+  const handlePdfUpload = async (file) => {
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      addToast('Please upload a PDF file (.pdf)', 'error');
+      return;
+    }
+
+    setUploadingPdf(true);
+    try {
+      const dataForm = new FormData();
+      dataForm.append('file', file);
+      dataForm.append('alt_text', `Achievement Report PDF: ${formData.title || 'Achievement'}`);
+      const res = await api.upload('/api/media/upload', dataForm);
+      if (res?.media?.url) {
+        setFormData((prev) => ({ ...prev, report_pdf_url: res.media.url }));
+        addToast('Achievement report PDF uploaded!', 'success');
+      }
+    } catch (err) {
+      addToast(err.message || 'PDF upload failed', 'error');
+    } finally {
+      setUploadingPdf(false);
+    }
+  };
+
+  const handleReorder = async (item, direction) => {
+    const yearGroup = achievements.filter((a) => a.academic_year === item.academic_year);
+    const idx = yearGroup.findIndex((a) => a.id === item.id);
+    const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+    if (idx < 0 || targetIdx < 0 || targetIdx >= yearGroup.length) return;
+
+    const reordered = [...yearGroup];
+    [reordered[idx], reordered[targetIdx]] = [reordered[targetIdx], reordered[idx]];
+
+    try {
+      await Promise.all(
+        reordered.map((a, i) =>
+          api.put(`/api/achievements/${a.id}`, { display_order: i + 1 })
+        )
+      );
+      addToast('Achievement order updated', 'success');
+      loadAchievements();
+    } catch (err) {
+      addToast('Failed to reorder achievements', 'error');
+    }
+  };
+
   const openCreateModal = () => {
     setEditingItem(null);
     setFormData({
@@ -90,6 +139,7 @@ export const AdminAchievements = () => {
       category: 'Debate',
       description: '',
       image_url: '',
+      report_pdf_url: '',
       is_featured: false,
       status: 'published',
       display_order: 0
@@ -109,6 +159,7 @@ export const AdminAchievements = () => {
       category: item.category || 'Debate',
       description: item.description || '',
       image_url: item.image_url || '',
+      report_pdf_url: item.report_pdf_url || '',
       is_featured: item.is_featured === 1,
       status: item.status || 'published',
       display_order: item.display_order || 0
@@ -194,7 +245,10 @@ export const AdminAchievements = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {achievements.map((item) => (
+                {achievements.map((item) => {
+                  const yearGroup = achievements.filter((a) => a.academic_year === item.academic_year);
+                  const posInYear = yearGroup.findIndex((a) => a.id === item.id);
+                  return (
                   <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-2.5 px-4">
                       {item.image_url ? (
@@ -217,6 +271,16 @@ export const AdminAchievements = () => {
                       {item.event_name && (
                         <span className="text-[11px] text-slate-500 block">{item.event_name}</span>
                       )}
+                      {item.report_pdf_url && (
+                        <a
+                          href={item.report_pdf_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[10px] text-red-600 hover:text-red-700 font-mono mt-0.5"
+                        >
+                          <FileText className="w-3 h-3 inline" /> Report PDF
+                        </a>
+                      )}
                     </td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 bg-red-50 text-red-700 border border-red-200 rounded font-bold">
@@ -238,7 +302,23 @@ export const AdminAchievements = () => {
                         {item.status.toUpperCase()}
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-right space-x-1.5">
+                    <td className="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                      <button
+                        onClick={() => handleReorder(item, 'up')}
+                        disabled={posInYear <= 0}
+                        title="Move Up"
+                        className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded disabled:opacity-30 disabled:cursor-not-allowed"
+                      >
+                        <ArrowUp className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleReorder(item, 'down')}
+                        disabled={posInYear >= yearGroup.length - 1}
+                        title="Move Down"
+                        className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded disabled:opacity-30 disabled:cursor-not-allowed"
+                      >
+                        <ArrowDown className="w-4 h-4" />
+                      </button>
                       <button
                         onClick={() => openEditModal(item)}
                         title="Edit Achievement"
@@ -255,7 +335,8 @@ export const AdminAchievements = () => {
                       </button>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -425,6 +506,37 @@ export const AdminAchievements = () => {
                     <option value="published">Published</option>
                     <option value="draft">Draft</option>
                   </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block font-bold text-slate-700 uppercase mb-1">Official Achievement Report PDF (Optional)</label>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      ref={pdfInputRef}
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.[0]) handlePdfUpload(e.target.files[0]);
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => pdfInputRef.current?.click()}
+                      disabled={uploadingPdf}
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-900 text-white font-bold rounded hover:bg-slate-800 transition-colors shrink-0 disabled:opacity-50"
+                    >
+                      {uploadingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                      <span>{uploadingPdf ? 'Uploading PDF...' : 'Upload PDF'}</span>
+                    </button>
+                    <input
+                      type="text"
+                      placeholder="/uploads/achievement-report.pdf"
+                      className="flex-1 px-3 py-2 border border-slate-300 rounded font-mono text-xs"
+                      value={formData.report_pdf_url}
+                      onChange={(e) => setFormData({ ...formData, report_pdf_url: e.target.value })}
+                    />
+                  </div>
                 </div>
 
                 <div className="sm:col-span-2">

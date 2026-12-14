@@ -60,6 +60,13 @@ const initSchema = async () => {
   for (const statement of statements) {
     await execute(statement);
   }
+
+  // Ensure report_pdf_url exists on achievements table for existing databases
+  const achCols = await query('PRAGMA table_info(achievements)');
+  if (achCols.length > 0 && !achCols.some((c) => c.name === 'report_pdf_url')) {
+    await execute('ALTER TABLE achievements ADD COLUMN report_pdf_url TEXT');
+  }
+
   console.log('Database schema initialized.');
 };
 

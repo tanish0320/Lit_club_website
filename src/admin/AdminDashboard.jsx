@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { EventDetailModal } from '../components/EventDetailModal';
-import { Calendar, Users, BookOpen, Image, Sparkles, Activity, Eye, MapPin, FileText } from 'lucide-react';
+import { Calendar, Users, BookOpen, Image, Sparkles, Activity, Eye, MapPin, FileText, Trophy } from 'lucide-react';
 
 export const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -40,7 +40,8 @@ export const AdminDashboard = () => {
     { label: 'Draft Events', value: stats?.draftEvents || 0, icon: Activity, color: 'bg-amber-50 text-amber-600' },
     { label: 'Active Committee', value: stats?.committeeMembers || 0, icon: Users, color: 'bg-purple-50 text-purple-600' },
     { label: 'Literary Pieces', value: stats?.literaryPieces || 0, icon: BookOpen, color: 'bg-rose-50 text-rose-600' },
-    { label: 'Gallery Albums', value: stats?.galleryAlbums || 0, icon: Image, color: 'bg-indigo-50 text-indigo-600' }
+    { label: 'Gallery Albums', value: stats?.galleryAlbums || 0, icon: Image, color: 'bg-indigo-50 text-indigo-600' },
+    { label: 'Achievements', value: stats?.achievementsCount || 0, icon: Trophy, color: 'bg-yellow-50 text-yellow-600' }
   ];
 
   return (

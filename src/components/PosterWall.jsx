@@ -2,20 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 
 export const PosterWall = ({ onSelectEvent }) => {
-  const [events, setEvents] = useState([]);
+  const [allEvents, setAllEvents] = useState([]);
   const [selectedYear, setSelectedYear] = useState('ALL');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadEvents();
-  }, [selectedYear]);
+  }, []);
 
   const loadEvents = async () => {
     setLoading(true);
     try {
-      const endpoint = selectedYear === 'ALL' ? '/api/events' : `/api/events?year=${selectedYear}`;
-      const data = await api.get(endpoint);
-      setEvents(data.events || []);
+      const data = await api.get('/api/events');
+      setAllEvents(data.events || []);
     } catch (err) {
       console.error('Failed to load events:', err);
     } finally {
@@ -23,7 +22,20 @@ export const PosterWall = ({ onSelectEvent }) => {
     }
   };
 
-  const years = ['ALL', '2026', '2025', '2024', '2023'];
+  const defaultYears = ['2026', '2025', '2024', '2023'];
+  const years = [
+    'ALL',
+    ...Array.from(
+      new Set([
+        ...defaultYears,
+        ...allEvents.map((ev) => String(ev.year)).filter(Boolean)
+      ])
+    ).sort((a, b) => Number(b) - Number(a))
+  ];
+
+  const events = selectedYear === 'ALL'
+    ? allEvents
+    : allEvents.filter((ev) => String(ev.year) === selectedYear);
   const formatAcademicYear = (y) => {
     if (!y || y === 'ALL') return 'ALL';
     const num = Number(y);
@@ -88,7 +100,7 @@ export const PosterWall = ({ onSelectEvent }) => {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 relative">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-stretch relative">
             {events.map((ev, i) => {
               const tilts = ['-rotate-1', 'rotate-1', '-rotate-1', 'rotate-1'];
               const tiltClass = tilts[i % tilts.length];
@@ -99,51 +111,60 @@ export const PosterWall = ({ onSelectEvent }) => {
                 <div
                   key={ev.id}
                   onClick={() => onSelectEvent(ev)}
-                  className={`event-poster-card cursor-pointer transform ${tiltClass} hover:rotate-0 hover:scale-[1.02] transition-all duration-300 relative ${bgColor} border-2 border-[#111111] p-5 sm:p-6 shadow-[8px_8px_0px_#111111] hover:shadow-[12px_12px_0px_#111111] flex flex-col justify-between group`}
+                  className={`event-poster-card h-full cursor-pointer transform ${tiltClass} hover:rotate-0 hover:scale-[1.02] transition-all duration-300 relative ${bgColor} border-2 border-[#111111] p-5 sm:p-6 shadow-[8px_8px_0px_#111111] hover:shadow-[12px_12px_0px_#111111] flex flex-col justify-between group`}
                 >
                   {/* Scotch Tape at top */}
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#EBDCBF]/90 border border-[#111111] rotate-1 pointer-events-none z-20" />
 
                   <div>
-                    {/* Direct In-Frame Event Poster Showcase */}
-                    {ev.poster_url && (
-                      <div className="w-full relative mb-5 overflow-hidden border-2 border-[#111111] bg-slate-950 shadow-[3px_3px_0px_#111111] rounded">
-                        <div className="w-full h-80 sm:h-96 md:h-[420px] flex items-center justify-center p-2 bg-gradient-to-b from-slate-900 to-black">
+                    {/* Direct In-Frame Event Poster Showcase (uniform height even if no poster uploaded) */}
+                    <div className="w-full relative mb-5 overflow-hidden border-2 border-[#111111] bg-slate-950 shadow-[3px_3px_0px_#111111] rounded">
+                      <div className="w-full h-80 sm:h-96 md:h-[420px] flex items-center justify-center p-2 bg-gradient-to-b from-slate-900 to-black">
+                        {ev.poster_url ? (
                           <img
                             src={ev.poster_url}
                             alt={`${ev.title} Poster`}
                             className="max-h-full max-w-full w-auto h-auto object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
                             loading="lazy"
                           />
-                        </div>
-
-                        {/* Top Badges */}
-                        <div className="absolute top-2.5 left-2.5 z-10">
-                          <span className="font-mono text-[10px] sm:text-xs tracking-wider uppercase font-black bg-[#E53A27] text-white px-2.5 py-1 border border-[#111111] shadow-[2px_2px_0px_#111111]">
-                            {ev.category}
-                          </span>
-                        </div>
-                        {ev.report_pdf_url && (
-                          <div className="absolute top-2.5 right-2.5 z-10">
-                            <span className="font-mono text-[10px] uppercase font-black bg-[#F5B800] text-[#111111] px-2 py-1 border border-[#111111] shadow-[2px_2px_0px_#111111]">
-                              REPORT PDF ⚡
+                        ) : (
+                          <div className="text-center px-6 py-8">
+                            <span className="font-mono text-[11px] uppercase tracking-widest text-[#F5B800] font-bold block mb-2">
+                              NHCE LITERARY CLUB
+                            </span>
+                            <span className="font-serif text-2xl font-black uppercase text-white leading-tight block">
+                              {ev.title}
                             </span>
                           </div>
                         )}
                       </div>
-                    )}
+
+                      {/* Top Badges */}
+                      <div className="absolute top-2.5 left-2.5 z-10">
+                        <span className="font-mono text-[10px] sm:text-xs tracking-wider uppercase font-black bg-[#E53A27] text-white px-2.5 py-1 border border-[#111111] shadow-[2px_2px_0px_#111111]">
+                          {ev.category}
+                        </span>
+                      </div>
+                      {ev.report_pdf_url && (
+                        <div className="absolute top-2.5 right-2.5 z-10">
+                          <span className="font-mono text-[10px] uppercase font-black bg-[#F5B800] text-[#111111] px-2 py-1 border border-[#111111] shadow-[2px_2px_0px_#111111]">
+                            REPORT PDF ⚡
+                          </span>
+                        </div>
+                      )}
+                    </div>
 
                     {/* Event Header Information */}
                     <div className="mb-4">
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#E53A27] font-extrabold">
+                      <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#E53A27] font-extrabold break-words">
                           📍 {ev.venue}
                         </span>
                         <span className="font-mono text-[11px] text-[#5c403f] font-bold">
                           • {formatAcademicYear(ev.year)}
                         </span>
                       </div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-black tracking-tight uppercase leading-tight text-[#111111] group-hover:text-[#E53A27] transition-colors">
+                      <h3 className="font-serif text-xl sm:text-2xl font-black tracking-tight uppercase leading-tight text-[#111111] group-hover:text-[#E53A27] transition-colors break-words">
                         {ev.title}
                       </h3>
                     </div>

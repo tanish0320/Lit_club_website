@@ -57,6 +57,7 @@ router.post('/', authenticateToken, async (req, res) => {
       category,
       description,
       image_url,
+      report_pdf_url,
       is_featured,
       status,
       display_order
@@ -68,25 +69,36 @@ router.post('/', authenticateToken, async (req, res) => {
       });
     }
 
+    const targetAcademicYear = academic_year || '2026 - 2027';
+    let finalOrder = parseInt(display_order, 10);
+    if (!finalOrder || Number.isNaN(finalOrder) || finalOrder <= 0) {
+      const maxRow = await getOne(
+        'SELECT COALESCE(MAX(display_order), 0) as maxOrder FROM achievements WHERE academic_year = ?',
+        [targetAcademicYear]
+      );
+      finalOrder = (maxRow?.maxOrder || 0) + 1;
+    }
+
     const resDb = await execute(
       `INSERT INTO achievements (
         title, award_title, event_name, recipients, academic_year,
-        achievement_date, category, description, image_url,
+        achievement_date, category, description, image_url, report_pdf_url,
         is_featured, status, display_order
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         title,
         award_title || 'Winner',
         event_name || '',
         recipients,
-        academic_year || '2026 - 2027',
+        targetAcademicYear,
         achievement_date || '',
         category || 'Debate',
         description,
         image_url || '',
+        report_pdf_url || '',
         is_featured ? 1 : 0,
         status || 'published',
-        display_order || 0
+        finalOrder
       ]
     );
 
@@ -129,6 +141,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
       category,
       description,
       image_url,
+      report_pdf_url,
       is_featured,
       status,
       display_order
@@ -137,7 +150,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
     await execute(
       `UPDATE achievements SET
         title = ?, award_title = ?, event_name = ?, recipients = ?, academic_year = ?,
-        achievement_date = ?, category = ?, description = ?, image_url = ?,
+        achievement_date = ?, category = ?, description = ?, image_url = ?, report_pdf_url = ?,
         is_featured = ?, status = ?, display_order = ?, updated_at = CURRENT_TIMESTAMP
        WHERE id = ?`,
       [
@@ -150,6 +163,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
         category !== undefined ? category : existing.category,
         description !== undefined ? description : existing.description,
         image_url !== undefined ? image_url : existing.image_url,
+        report_pdf_url !== undefined ? report_pdf_url : existing.report_pdf_url,
         is_featured !== undefined ? (is_featured ? 1 : 0) : existing.is_featured,
         status !== undefined ? status : existing.status,
         display_order !== undefined ? display_order : existing.display_order,

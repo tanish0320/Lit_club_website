@@ -39,7 +39,7 @@ router.get('/', async (req, res) => {
 // GET /api/events/admin/all (Admin view)
 router.get('/admin/all', authenticateToken, async (req, res) => {
   try {
-    const events = await query('SELECT * FROM events ORDER BY display_order ASC, id DESC');
+    const events = await query('SELECT * FROM events ORDER BY year DESC, display_order ASC, id DESC');
     return res.json({ events });
   } catch (err) {
     return res.status(500).json({ error: 'Database error fetching events' });
@@ -78,6 +78,13 @@ router.post('/', authenticateToken, async (req, res) => {
       slug = `${slug}-${Date.now()}`;
     }
 
+    const targetYear = year ? parseInt(year, 10) : new Date().getFullYear();
+    let finalOrder = parseInt(display_order, 10);
+    if (!finalOrder || Number.isNaN(finalOrder) || finalOrder <= 0) {
+      const maxRow = await getOne('SELECT COALESCE(MAX(display_order), 0) as maxOrder FROM events WHERE year = ?', [targetYear]);
+      finalOrder = (maxRow?.maxOrder || 0) + 1;
+    }
+
     const resDb = await execute(
       `INSERT INTO events (
         title, slug, date_start, date_end, year, category, venue, short_description,
@@ -85,9 +92,9 @@ router.post('/', authenticateToken, async (req, res) => {
         registration_link, is_featured, status, display_order
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        title, slug, date_start, date_end || null, year || 2025, category || 'General', venue, short_description,
+        title, slug, date_start, date_end || null, targetYear, category || 'General', venue, short_description,
         full_description || '', poster_url || '', report_pdf_url || '', prize_info || '', rules || '',
-        registration_link || '', is_featured ? 1 : 0, status || 'published', display_order || 0
+        registration_link || '', is_featured ? 1 : 0, status || 'published', finalOrder
       ]
     );
 

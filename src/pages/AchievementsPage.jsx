@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
-import { Trophy, Award, Calendar, Users, Sparkles, X } from 'lucide-react';
+import { Trophy, Award, Calendar, Users, Sparkles, X, FileText } from 'lucide-react';
 
 const DEFAULT_ACADEMIC_YEARS = ['ALL', '2026 - 2027', '2025 - 2026', '2024 - 2025', '2023 - 2024'];
 const CATEGORIES = ['ALL', 'Debate', 'MUN', 'Poetry', 'Quiz', 'Writing', 'Open Mic', 'General'];
@@ -136,7 +136,7 @@ export const AchievementsPage = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-stretch">
               {filtered.map((item, i) => {
                 const tiltClass = tilts[i % tilts.length];
                 const bgColor = cardBgs[i % cardBgs.length];
@@ -145,28 +145,40 @@ export const AchievementsPage = () => {
                   <article
                     key={item.id}
                     onClick={() => setSelectedItem(item)}
-                    className={`cursor-pointer transform ${tiltClass} hover:rotate-0 hover:scale-[1.02] transition-all duration-300 relative ${bgColor} border-2 border-[#111111] p-5 sm:p-6 shadow-[8px_8px_0px_#111111] hover:shadow-[12px_12px_0px_#111111] flex flex-col justify-between group`}
+                    className={`h-full cursor-pointer transform ${tiltClass} hover:rotate-0 hover:scale-[1.02] transition-all duration-300 relative ${bgColor} border-2 border-[#111111] p-5 sm:p-6 shadow-[8px_8px_0px_#111111] hover:shadow-[12px_12px_0px_#111111] flex flex-col justify-between group`}
                   >
                     {/* Top Tape Strip */}
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#F5B800]/90 border border-[#111111] -rotate-1 pointer-events-none z-20" />
 
                     <div>
-                      {/* Optional Achievement Photo */}
-                      {item.image_url && (
-                        <div className="w-full h-56 relative mb-5 overflow-hidden border-2 border-[#111111] bg-slate-950 shadow-[3px_3px_0px_#111111]">
+                      {/* Achievement Photo (uniform height slot even when no photo uploaded) */}
+                      <div className="w-full h-56 relative mb-5 overflow-hidden border-2 border-[#111111] bg-slate-950 shadow-[3px_3px_0px_#111111] flex items-center justify-center">
+                        {item.image_url ? (
                           <img
                             src={item.image_url}
                             alt={item.title}
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                             loading="lazy"
                           />
-                          {item.is_featured === 1 && (
-                            <span className="absolute top-2.5 right-2.5 px-2 py-0.5 bg-[#F5B800] text-[#111111] font-mono text-[10px] font-black uppercase border border-[#111111] shadow-[2px_2px_0px_#111111] inline-flex items-center gap-1">
-                              <Sparkles className="w-3 h-3" /> FEATURED
+                        ) : (
+                          <div className="flex flex-col items-center justify-center text-center px-4">
+                            <Trophy className="w-10 h-10 text-[#F5B800] mb-2" />
+                            <span className="font-mono text-[11px] uppercase font-black text-white tracking-wider">
+                              {item.award_title || 'CLUB HONOR'}
                             </span>
-                          )}
-                        </div>
-                      )}
+                          </div>
+                        )}
+                        {item.is_featured === 1 && (
+                          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 bg-[#F5B800] text-[#111111] font-mono text-[10px] font-black uppercase border border-[#111111] shadow-[2px_2px_0px_#111111] inline-flex items-center gap-1">
+                            <Sparkles className="w-3 h-3" /> FEATURED
+                          </span>
+                        )}
+                        {item.report_pdf_url && (
+                          <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-[#111111] text-[#F5B800] font-mono text-[10px] font-black uppercase border border-[#F5B800] shadow-[2px_2px_0px_#111111] inline-flex items-center gap-1">
+                            <FileText className="w-3 h-3" /> REPORT PDF
+                          </span>
+                        )}
+                      </div>
 
                       {/* Award & Category Badges */}
                       <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -298,6 +310,21 @@ export const AchievementsPage = () => {
                   {selectedItem.description}
                 </p>
               </div>
+
+              {selectedItem.report_pdf_url && (
+                <div className="pt-1">
+                  <a
+                    href={selectedItem.report_pdf_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    download
+                    className="w-full py-3 bg-[#E53A27] text-white font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#111111] shadow-[4px_4px_0px_#111111] hover:bg-[#c92f1f] transition-colors"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Download Official Achievement Report PDF</span>
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>

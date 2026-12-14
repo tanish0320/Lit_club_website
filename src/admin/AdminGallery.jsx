@@ -1,13 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
-import { Plus, Edit, Trash2 } from 'lucide-react';
+import { Plus, Edit, Trash2, Upload, Loader2 } from 'lucide-react';
 
 export const AdminGallery = () => {
   const [albums, setAlbums] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingAlbum, setEditingAlbum] = useState(null);
+  const [uploadingAlbumId, setUploadingAlbumId] = useState(null);
+  const photoInputRef = useRef(null);
+  const targetAlbumIdRef = useRef(null);
   const { addToast } = useToast();
 
   const [formData, setFormData] = useState({
@@ -86,6 +89,34 @@ export const AdminGallery = () => {
     }
   };
 
+  const triggerPhotoUpload = (albumId) => {
+    targetAlbumIdRef.current = albumId;
+    photoInputRef.current?.click();
+  };
+
+  const handlePhotoUpload = async (files) => {
+    const albumId = targetAlbumIdRef.current;
+    if (!albumId || !files || files.length === 0) return;
+
+    setUploadingAlbumId(albumId);
+    try {
+      for (const file of Array.from(files)) {
+        const dataForm = new FormData();
+        dataForm.append('file', file);
+        dataForm.append('album_id', String(albumId));
+        dataForm.append('alt_text', file.name.replace(/\.[^/.]+$/, ''));
+        await api.upload('/api/media/upload', dataForm);
+      }
+      addToast(`Uploaded ${files.length} photo(s) to album!`, 'success');
+      loadAlbums();
+    } catch (err) {
+      addToast(err.message || 'Photo upload failed', 'error');
+    } finally {
+      setUploadingAlbumId(null);
+      if (photoInputRef.current) photoInputRef.current.value = '';
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between bg-white p-4 border border-slate-200 rounded-lg shadow-sm">
@@ -100,6 +131,15 @@ export const AdminGallery = () => {
           <Plus className="w-4 h-4" /> Create Album
         </button>
       </div>
+
+      <input
+        ref={photoInputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        className="hidden"
+        onChange={(e) => handlePhotoUpload(e.target.files)}
+      />
 
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
         {loading ? (
@@ -127,7 +167,16 @@ export const AdminGallery = () => {
                         {alb.status.toUpperCase()}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right space-x-2">
+                    <td className="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                      <button
+                        onClick={() => triggerPhotoUpload(alb.id)}
+                        disabled={uploadingAlbumId === alb.id}
+                        title="Upload Photos to Album"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-900 text-white text-[11px] font-bold rounded hover:bg-slate-800 disabled:opacity-50"
+                      >
+                        {uploadingAlbumId === alb.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                        <span>Add Photos</span>
+                      </button>
                       <button onClick={() => openEditModal(alb)} className="p-1.5 text-slate-600 hover:text-slate-900 rounded">
                         <Edit className="w-4 h-4" />
                       </button>

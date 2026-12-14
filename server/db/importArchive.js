@@ -83,7 +83,7 @@ const archiveEvents = [
     slug: 'initium-2025',
     date_start: 'MAY 16, 2025',
     date_end: null,
-    year: 2025,
+    year: 2024,
     category: 'Flagship Fest',
     venue: 'NHCE CAMPUS',
     short_description: 'The 4th edition of NHCE\'s intercollegiate literary fest themed "Wizarding World" featuring 10 events and a 40-minute stand-up comedy finale by Vineeth Sreenivasan.',
@@ -95,14 +95,14 @@ const archiveEvents = [
     prize_info: 'INTERCOLLEGIATE TROPHIES & HEADLINER SHOW',
     rules: 'Intercollegiate festival open to undergraduate students across Bengaluru. Valid college ID mandatory.',
     is_featured: 1,
-    display_order: 6
+    display_order: 5
   },
   {
     title: "INITIUM '25: THEME & ARTIST REVEAL",
     slug: 'initium-25-theme-reveal',
     date_start: 'APRIL 24, 2025',
     date_end: null,
-    year: 2025,
+    year: 2024,
     category: 'Flagship Fest',
     venue: 'OPEN STAGE // NHCE CAMPUS',
     short_description: 'Official launch of Initium 2025 unveiling the "Wizarding World" theme, banner, trailer, and stand-up headliner Vineeth Sreenivasan.',
@@ -114,14 +114,14 @@ const archiveEvents = [
     prize_info: 'THEME & ARTIST UNVEILING',
     rules: 'Open campus celebration organized jointly by Literary, Music, Media, and Art Clubs.',
     is_featured: 0,
-    display_order: 7
+    display_order: 4
   },
   {
     title: 'NHMUN 2025: INTERCOLLEGIATE MODEL UNITED NATIONS',
     slug: 'nhmun-2025',
     date_start: 'APRIL 7, 2025',
     date_end: 'APRIL 8, 2025',
-    year: 2025,
+    year: 2024,
     category: 'MUN',
     venue: 'MBA BLOCK // NHCE CAMPUS',
     short_description: 'Two-day intercollegiate Model United Nations conference simulating AIPPM, UNHRC, and UNSC with delegates from across Bengaluru.',
@@ -133,7 +133,7 @@ const archiveEvents = [
     prize_info: 'BEST DELEGATION & COMMITTEE GAVELS',
     rules: 'Standard UNA-USA / Indian Parliamentary Rules of Procedure across 2 conference days.',
     is_featured: 1,
-    display_order: 8
+    display_order: 3
   },
   {
     title: 'MUNSOC ORIENTATION 2024',
@@ -152,7 +152,7 @@ const archiveEvents = [
     prize_info: 'OPEN DIPLOMACY WORKSHOP & MOCK MUN',
     rules: 'Open to all NHCE students interested in diplomacy, debate, and Model UN.',
     is_featured: 0,
-    display_order: 1
+    display_order: 2
   },
   {
     title: 'HOUSE OF SECRETS: MURDER MYSTERY TREASURE HUNT',
@@ -171,7 +171,7 @@ const archiveEvents = [
     prize_info: 'CHAMPION DETECTIVE CITATIONS',
     rules: 'Teams of 5 members. Complete 5 campus checkpoints to collect evidence; top 5 teams per batch qualify for the final case-cracking round.',
     is_featured: 1,
-    display_order: 2
+    display_order: 1
   },
   // 2023-24 Academic Year
   {
@@ -179,7 +179,7 @@ const archiveEvents = [
     slug: 'initium-2024',
     date_start: 'JUNE 7, 2024',
     date_end: null,
-    year: 2024,
+    year: 2023,
     category: 'Flagship Fest',
     venue: 'NHCE CAMPUS',
     short_description: 'NHCE\'s intercollegiate literary fest themed "Retro" uniting Bengaluru colleges across 9 literary, debating, music, quiz, and art competitions.',
@@ -191,14 +191,14 @@ const archiveEvents = [
     prize_info: 'INTERCOLLEGIATE TROPHIES & CASH PRIZES',
     rules: 'Intercollegiate competitions across Open Stage, Tejas Hall, Chanakya Hall, MBA Classrooms, Umbrella Canteen, and Auditorium.',
     is_featured: 1,
-    display_order: 3
+    display_order: 7
   },
   {
     title: 'CHAI PE CHARCHA 2024',
     slug: 'chai-pe-charcha-2024',
     date_start: 'MAY 27, 2024',
     date_end: null,
-    year: 2024,
+    year: 2023,
     category: 'Debate',
     venue: 'UMBRELLA CANTEEN // NHCE',
     short_description: 'The Literary Club\'s signature open-air dialogue and three-round debate over cups of hot chai at Umbrella Canteen.',
@@ -210,14 +210,14 @@ const archiveEvents = [
     prize_info: 'WINNER CITATIONS & CHAI ON THE HOUSE',
     rules: 'Three elimination rounds: Round 1 (1-min JAM + open floor), Round 2 (medium-difficulty open debate), Final Round (high-stakes societal debate).',
     is_featured: 0,
-    display_order: 4
+    display_order: 5
   },
   {
     title: "INITIUM '24: RETRO THEME REVEAL",
     slug: 'initium-24-theme-reveal',
     date_start: 'MAY 7, 2024',
     date_end: null,
-    year: 2024,
+    year: 2023,
     category: 'Flagship Fest',
     venue: 'OPEN STAGE // NHCE',
     short_description: 'Retro-themed banner unveiling on the Open Stage featuring Dance, Music, and Fashion Club performances to launch Initium \'24.',
@@ -229,14 +229,14 @@ const archiveEvents = [
     prize_info: 'OFFICIAL FEST LAUNCH',
     rules: 'Open campus launch event at NHCE Open Stage from 3:30 PM to 4:30 PM.',
     is_featured: 0,
-    display_order: 5
+    display_order: 6
   },
   {
     title: 'JERSEY DAY: SPORTS QUIZ & DEBATE',
     slug: 'jersey-day-2024',
     date_start: 'MAY 6, 2024',
     date_end: null,
-    year: 2024,
+    year: 2023,
     category: 'Quiz',
     venue: 'VC ROOM // NHCE',
     short_description: '30 teams (60 students) in their favorite team jerseys battled through sports trivia, audio-visual rounds, and a 2v2 primetime debate.',
@@ -248,7 +248,7 @@ const archiveEvents = [
     prize_info: 'CHAMPION CERTIFICATES & SPORTS BRAGGING RIGHTS',
     rules: 'Teams of 2. Three elimination stages: Written Quiz -> Audio-Visual Quiz -> 2v2 Debate & Group Discussion.',
     is_featured: 0,
-    display_order: 6
+    display_order: 4
   },
   {
     title: "AMONG US IN REAL LIFE '23",
@@ -267,7 +267,7 @@ const archiveEvents = [
     prize_info: 'WINNER CERTIFICATES',
     rules: '1 Imposter vs 9 Crewmates per pod. Imposter wins upon 6 eliminations; Crewmates win by completing all campus tasks first.',
     is_featured: 1,
-    display_order: 1
+    display_order: 3
   },
   {
     title: "TURNCOAT: SARGAM DEBATE '23",
@@ -305,7 +305,7 @@ const archiveEvents = [
     prize_info: 'OPEN STAGE SHOWCASE',
     rules: 'Open mic slots for stand-up comedy, poetry, beatboxing, singing, and acoustic performances.',
     is_featured: 0,
-    display_order: 3
+    display_order: 1
   }
 ];
 

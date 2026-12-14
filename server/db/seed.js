@@ -80,7 +80,7 @@ const seed = async () => {
           registration_link: '',
           is_featured: 1,
           status: 'published',
-          display_order: 1
+          display_order: 7
         },
         {
           title: 'AMONG US IN REAL LIFE',
@@ -99,7 +99,7 @@ const seed = async () => {
           registration_link: '',
           is_featured: 1,
           status: 'published',
-          display_order: 2
+          display_order: 1
         },
         {
           title: 'PEARSON SPECTER LITT: COURTROOM DEBATE',
@@ -118,7 +118,7 @@ const seed = async () => {
           registration_link: '',
           is_featured: 1,
           status: 'published',
-          display_order: 3
+          display_order: 2
         },
         {
           title: 'COLOURS OF CURIOSITY: COVER DESIGN',
@@ -137,7 +137,7 @@ const seed = async () => {
           registration_link: '',
           is_featured: 0,
           status: 'published',
-          display_order: 4
+          display_order: 3
         },
         {
           title: 'INK AND INTRIGUE: AUTHOR EVENING WITH BISHHAL PAULL',
@@ -156,14 +156,14 @@ const seed = async () => {
           registration_link: '',
           is_featured: 1,
           status: 'published',
-          display_order: 5
+          display_order: 4
         },
         {
           title: 'INITIUM \'26: THEME AND ARTIST REVEAL',
           slug: 'initium-26-reveal',
           date_start: 'MARCH 31, 2026',
           date_end: null,
-          year: 2026,
+          year: 2025,
           category: 'Flagship Fest',
           venue: 'OPEN STAGE // NHCE CAMPUS',
           short_description: 'Grand reveal event unveiling the Vegas theme, festival banners, prize pool, and star guest lineup for Initium 2026.',
@@ -175,14 +175,14 @@ const seed = async () => {
           registration_link: 'https://initiumnhce.in',
           is_featured: 0,
           status: 'published',
-          display_order: 6
+          display_order: 5
         },
         {
           title: 'INITIUM \'26: VEGAS (INTERCOLLEGIATE FEST)',
           slug: 'initium-2026',
           date_start: 'APRIL 27, 2026',
           date_end: 'APRIL 28, 2026',
-          year: 2026,
+          year: 2025,
           category: 'Flagship Fest',
           venue: 'CAMPUS AUDITORIUMS, TEJAS HALL, LIBRARY & QUADRANGLE',
           short_description: 'NHCE\'s premier 2-day intercollegiate festival celebrating ideas, debate, literature, and performing arts with ₹1,00,000+ in prizes.',
@@ -194,7 +194,7 @@ const seed = async () => {
           registration_link: 'https://initiumnhce.in',
           is_featured: 1,
           status: 'published',
-          display_order: 7
+          display_order: 6
         }
       ];
 
