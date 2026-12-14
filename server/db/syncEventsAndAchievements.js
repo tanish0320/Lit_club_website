@@ -268,8 +268,8 @@ async function run() {
     [
       { url: '/uploads/achievements/kavyakatha_1.png', alt_text: 'NHCE Literary Club Winners at Kavyakatha Fest' },
       { url: '/uploads/achievements/kavyakatha_4.png', alt_text: 'Kavyakatha Winners with Faculty & Certificates' },
-      { url: '/uploads/achievements/kavyakatha_5.png', alt_text: 'Malavika S Nair — 1st Place Debate (The Mad Hatter\'s Tea Party)' },
-      { url: '/uploads/achievements/kavyakatha_3.png', alt_text: 'Sharon Davis — 1st Place Blackout Poetry Award' },
+      { url: '/uploads/achievements/kavyakatha_3.png', alt_text: 'Malavika S Nair — 1st Place Debate (The Mad Hatter\'s Tea Party)' },
+      { url: '/uploads/achievements/kavyakatha_5.png', alt_text: 'Sharon Davis — 1st Place Blackout Poetry Award' },
       { url: '/uploads/achievements/kavyakatha_2.png', alt_text: 'Literary Hunt Team Solving Clues at Kavyakatha' },
       { url: '/uploads/achievements/kavyakatha_6.png', alt_text: 'NHCE Participant Speaking at Kavyakatha' }
     ]
@@ -287,7 +287,7 @@ async function run() {
       category: 'Debate',
       description:
         "Secured First Place in 'The Mad Hatter's Tea Party' (Debate) at Kavyakatha, the two-day intercollegiate literary fest themed 'Once Upon a Time' organised by Etherea, The English Forum of JAIN (Deemed-to-be University), School of Sciences, Bengaluru. Competing against contingents from across Bengaluru, Malavika S Nair defended complex perspectives with eloquence and sharp rebuttal.\n\nVenue: JAIN (Deemed-to-be University), School of Sciences, Bengaluru\nNHCE Contingent Size: 13 Registered Students (4 Competition Victories)",
-      image_url: '/uploads/achievements/kavyakatha_5.png',
+      image_url: '/uploads/achievements/kavyakatha_3.png',
       report_pdf_url: '/uploads/jain-fest-kavyakatha-achievement-report.pdf',
       is_featured: 1,
       display_order: 1
@@ -302,7 +302,7 @@ async function run() {
       category: 'Poetry',
       description:
         "Secured First Place in 'Between the Lines' (Blackout Poetry) at Kavyakatha, JAIN (Deemed-to-be University), School of Sciences, Bengaluru. Transforming ordinary newspaper excerpts into striking original poetic compositions under the fest theme 'Once Upon a Time', Sharon Davis brought home a top intercollegiate laurel for NHCE Literary Club.\n\nVenue: JAIN (Deemed-to-be University), School of Sciences, Bengaluru\nNHCE Contingent Size: 13 Registered Students (4 Competition Victories)",
-      image_url: '/uploads/achievements/kavyakatha_3.png',
+      image_url: '/uploads/achievements/kavyakatha_5.png',
       report_pdf_url: '/uploads/jain-fest-kavyakatha-achievement-report.pdf',
       is_featured: 1,
       display_order: 2
