@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
-  LayoutDashboard, Calendar, Sparkles, Flag, BookOpen, 
+  LayoutDashboard, Calendar, Sparkles, Flag, 
   Users, Image, HardDrive, Home, Megaphone, ShieldAlert, LogOut, Trophy 
 } from 'lucide-react';
 
@@ -16,7 +16,6 @@ export const AdminLayout = ({ children }) => {
     { label: 'Events System', path: '/admin/events', icon: Calendar },
     { label: 'Initium Fest', path: '/admin/initium', icon: Sparkles },
     { label: 'NHMUN Summit', path: '/admin/nhmun', icon: Flag },
-    { label: 'Literary Wall', path: '/admin/literary-wall', icon: BookOpen },
     { label: 'Achievements', path: '/admin/achievements', icon: Trophy },
     { label: 'Committee', path: '/admin/committee', icon: Users },
     { label: 'Gallery Albums', path: '/admin/gallery', icon: Image },

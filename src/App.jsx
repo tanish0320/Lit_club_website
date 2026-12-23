@@ -12,7 +12,6 @@ import { AboutPage } from './pages/AboutPage';
 import { EventsPage } from './pages/EventsPage';
 import { InitiumPage } from './pages/InitiumPage';
 import { NHMUNPage } from './pages/NHMUNPage';
-import { LiteraryWallPage } from './pages/LiteraryWallPage';
 import { AchievementsPage } from './pages/AchievementsPage';
 import { PeoplePage } from './pages/PeoplePage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -25,7 +24,6 @@ import { AdminDashboard } from './admin/AdminDashboard';
 import { AdminEvents } from './admin/AdminEvents';
 import { AdminInitium } from './admin/AdminInitium';
 import { AdminNHMUN } from './admin/AdminNHMUN';
-import { AdminLiteraryWall } from './admin/AdminLiteraryWall';
 import { AdminAchievements } from './admin/AdminAchievements';
 import { AdminCommittee } from './admin/AdminCommittee';
 import { AdminGallery } from './admin/AdminGallery';
@@ -121,8 +119,6 @@ function AppContent() {
           <Route path="/initium/:slug" element={<InitiumPage />} />
           <Route path="/nhmun" element={<NHMUNPage />} />
           <Route path="/nhmun/:slug" element={<NHMUNPage />} />
-          <Route path="/literary-wall" element={<LiteraryWallPage />} />
-          <Route path="/literary-wall/:slug" element={<LiteraryWallPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
           <Route path="/committee" element={<PeoplePage />} />
           <Route path="/people" element={<PeoplePage />} />
@@ -135,7 +131,6 @@ function AppContent() {
           <Route path="/admin/events" element={<ProtectedAdminRoute><AdminEvents /></ProtectedAdminRoute>} />
           <Route path="/admin/initium" element={<ProtectedAdminRoute><AdminInitium /></ProtectedAdminRoute>} />
           <Route path="/admin/nhmun" element={<ProtectedAdminRoute><AdminNHMUN /></ProtectedAdminRoute>} />
-          <Route path="/admin/literary-wall" element={<ProtectedAdminRoute><AdminLiteraryWall /></ProtectedAdminRoute>} />
           <Route path="/admin/achievements" element={<ProtectedAdminRoute><AdminAchievements /></ProtectedAdminRoute>} />
           <Route path="/admin/committee" element={<ProtectedAdminRoute><AdminCommittee /></ProtectedAdminRoute>} />
           <Route path="/admin/gallery" element={<ProtectedAdminRoute><AdminGallery /></ProtectedAdminRoute>} />

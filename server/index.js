@@ -9,7 +9,6 @@ const authRoutes = require('./routes/auth');
 const eventsRoutes = require('./routes/events');
 const initiumRoutes = require('./routes/initium');
 const nhmunRoutes = require('./routes/nhmun');
-const literaryWallRoutes = require('./routes/literaryWall');
 const committeeRoutes = require('./routes/committee');
 const galleryRoutes = require('./routes/gallery');
 const mediaRoutes = require('./routes/media');
@@ -21,6 +20,9 @@ const achievementsRoutes = require('./routes/achievements');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Trust Nginx reverse proxy headers (X-Forwarded-For / X-Forwarded-Proto)
+app.set('trust proxy', 1);
 
 // Middleware setup
 app.use(cors({
@@ -39,7 +41,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/initium', initiumRoutes);
 app.use('/api/nhmun', nhmunRoutes);
-app.use('/api/literary-wall', literaryWallRoutes);
 app.use('/api/committee', committeeRoutes);
 app.use('/api/gallery', galleryRoutes);
 app.use('/api/media', mediaRoutes);

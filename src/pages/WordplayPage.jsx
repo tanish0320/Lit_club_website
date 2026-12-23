@@ -405,7 +405,7 @@ export const WordplayPage = () => {
                   NO WORD SCHEDULED FOR TODAY
                 </h3>
                 <p className="font-sans text-xs text-[#5c403f] leading-relaxed font-bold">
-                  Club directors will schedule today's word challenge shortly. Check back soon or visit the campus events and literary wall!
+                  Club directors will schedule today's word challenge shortly. Check back soon or explore our campus events and gallery!
                 </p>
               </div>
             ) : (

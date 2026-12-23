@@ -6,7 +6,6 @@ import { ActivityWings } from '../components/ActivityWings';
 import { PosterWall } from '../components/PosterWall';
 import { InitiumSection } from '../components/InitiumSection';
 import { NHMUNSection } from '../components/NHMUNSection';
-import { LiteraryWallSection } from '../components/LiteraryWallSection';
 import { CommitteePolaroids } from '../components/CommitteePolaroids';
 import { GalleryScrapbook } from '../components/GalleryScrapbook';
 import { EventDetailModal } from '../components/EventDetailModal';
@@ -50,7 +49,6 @@ export const HomePage = () => {
       <PosterWall onSelectEvent={(ev) => setSelectedEvent(ev)} />
       <InitiumSection />
       <NHMUNSection />
-      <LiteraryWallSection />
       <CommitteePolaroids />
       <GalleryScrapbook />
 

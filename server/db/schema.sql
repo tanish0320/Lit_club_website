@@ -198,6 +198,7 @@ CREATE TABLE IF NOT EXISTS word_games (
   user_id INTEGER,
   guest_session_id TEXT,
   player_name TEXT NOT NULL DEFAULT 'Anonymous Wordsmith',
+  player_usn TEXT,
   started_at DATETIME NOT NULL,
   completed_at DATETIME,
   attempts INTEGER NOT NULL DEFAULT 0,

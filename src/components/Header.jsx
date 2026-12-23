@@ -14,7 +14,6 @@ export const Header = () => {
     { label: 'INITIUM', path: '/initium' },
     { label: 'NHMUN', path: '/nhmun' },
     { label: 'ACHIEVEMENTS', path: '/achievements' },
-    { label: 'LITERARY WALL', path: '/literary-wall' },
     { label: 'COMMITTEE', path: '/committee' },
     { label: 'GALLERY', path: '/gallery' },
     { label: 'WORDPLAY', path: '/wordplay' }

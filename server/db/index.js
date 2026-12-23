@@ -67,6 +67,12 @@ const initSchema = async () => {
     await execute('ALTER TABLE achievements ADD COLUMN report_pdf_url TEXT');
   }
 
+  // Ensure player_usn exists on word_games table for existing databases
+  const wgCols = await query('PRAGMA table_info(word_games)');
+  if (wgCols.length > 0 && !wgCols.some((c) => c.name === 'player_usn')) {
+    await execute('ALTER TABLE word_games ADD COLUMN player_usn TEXT');
+  }
+
   console.log('Database schema initialized.');
 };
 

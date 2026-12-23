@@ -430,10 +430,17 @@ router.get('/admin/stats', authenticateToken, async (req, res) => {
   try {
     const todayWord = await getOrEnsureTodayWord();
 
-    const totalGames = await getOne('SELECT COUNT(*) as count FROM word_games WHERE daily_word_id = ?', [todayWord.id]);
-    const solvedGames = await getOne('SELECT COUNT(*) as count FROM word_games WHERE daily_word_id = ? AND solved = 1', [todayWord.id]);
-    const avgAttempts = await getOne('SELECT AVG(attempts) as avg FROM word_games WHERE daily_word_id = ? AND solved = 1', [todayWord.id]);
-    const avgTime = await getOne('SELECT AVG(completion_time_ms) as avg FROM word_games WHERE daily_word_id = ? AND solved = 1', [todayWord.id]);
+    let totalGames = { count: 0 };
+    let solvedGames = { count: 0 };
+    let avgAttempts = { avg: null };
+    let avgTime = { avg: null };
+
+    if (todayWord) {
+      totalGames = await getOne('SELECT COUNT(*) as count FROM word_games WHERE daily_word_id = ?', [todayWord.id]);
+      solvedGames = await getOne('SELECT COUNT(*) as count FROM word_games WHERE daily_word_id = ? AND solved = 1', [todayWord.id]);
+      avgAttempts = await getOne('SELECT AVG(attempts) as avg FROM word_games WHERE daily_word_id = ? AND solved = 1', [todayWord.id]);
+      avgTime = await getOne('SELECT AVG(completion_time_ms) as avg FROM word_games WHERE daily_word_id = ? AND solved = 1', [todayWord.id]);
+    }
 
     const flaggedGames = await query(
       `SELECT g.*, w.word, w.scheduled_date FROM word_games g
@@ -442,7 +449,7 @@ router.get('/admin/stats', authenticateToken, async (req, res) => {
     );
 
     return res.json({
-      today_word: todayWord,
+      today_word: todayWord || null,
       stats: {
         total_players: totalGames ? totalGames.count : 0,
         solved_count: solvedGames ? solvedGames.count : 0,

@@ -56,9 +56,14 @@ router.post('/login', rateLimitLogin, async (req, res) => {
 
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '8h' });
 
+    // Reset rate limit counter on successful authentication
+    const ip = req.ip || req.connection.remoteAddress;
+    loginAttempts.delete(ip);
+
     res.cookie('token', token, {
       httpOnly: true,
-      secure: false, // set true in HTTPS production
+      sameSite: 'lax',
+      secure: process.env.COOKIE_SECURE === 'true',
       maxAge: 8 * 3600 * 1000
     });
 

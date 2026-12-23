@@ -6,3 +6,10 @@ dist
 .env
 .DS_Store
 Thumbs.db
+__MACOSX
+litclub_website
+litclub_website.zip
+/*.pdf
+/*.docx
+/Screenshot*.png
+/WhatsApp*.jpeg

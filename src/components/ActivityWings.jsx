@@ -60,9 +60,9 @@ export const ActivityWings = () => {
       badgeBg: 'bg-on-surface text-surface',
       desc: 'The writers\' forge. We build the physical college zine, teach world-building craft, and publish original student manuscripts every semester.',
       prompt: 'ANTHOLOGIES: Explore original prose, micro-fiction, and student manuscripts.',
-      actionText: 'READ LITERARY ARCHIVE →',
+      actionText: 'EXPLORE WRITING EVENTS →',
       onAction: () => {
-        const el = document.getElementById('literary-wall-section');
+        const el = document.querySelector('.event-poster-card');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     },
@@ -253,12 +253,12 @@ export const ActivityWings = () => {
             </div>
             <button
               onClick={() => {
-                const el = document.getElementById('literary-wall-section');
+                const el = document.querySelector('.event-poster-card');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               className="w-full py-3 bg-[#F5B800] text-[#111111] font-mono text-xs uppercase font-extrabold border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:bg-[#E53A27] hover:text-white transition-colors btn-tactile"
             >
-              READ LITERARY ARCHIVE →
+              EXPLORE WRITING EVENTS →
             </button>
           </div>
 

@@ -75,10 +75,10 @@ Lit_club_website/
 │   └── routes/                 # Modular REST API endpoints
 │       ├── auth.js             # /api/auth (Login, Verify, Register)
 │       ├── events.js           # /api/events (Campus event wall, filters, dossiers)
-│       ├── committee.js        # /api/committee (11 Committee member profiles)
+│       ├── committee.js        # /api/committee (Committee directory across tenures)
+│       ├── achievements.js     # /api/achievements (Inter-college awards & PDF reports)
 │       ├── initium.js          # /api/initium (Flagship fest carnival details)
 │       ├── nhmun.js            # /api/nhmun (MUN secretariat & committee matrix)
-│       ├── literaryWall.js     # /api/literary-wall (Student articles & applause)
 │       ├── gallery.js          # /api/gallery (Albums and photo scrapbook)
 │       ├── media.js            # /api/media (File upload & asset management)
 │       ├── homepage.js         # /api/homepage (Manifesto, hero stats, dispatch)
@@ -105,7 +105,7 @@ Administrative access is gated behind JWT authentication. Roles supported: `ADMI
 | Portal URL | Default Email | Default Password | Role |
 | :--- | :--- | :--- | :--- |
 | `https://<domain>/admin` | `admin@nhce.edu` | `Admin@123456` | **ADMIN** (Full CRUD + Audit Logs) |
-| `https://<domain>/admin` | `editor@nhce.edu` | `Editor@123456` | **EDITOR** (Content & Wall management) |
+| `https://<domain>/admin` | `editor@nhce.edu` | `Editor@123456` | **EDITOR** (Content management) |
 
 > [!IMPORTANT]
 > **Production Password Rotation**: Immediately after deploying, log into `/admin` and update the administrative passwords, or run a bcrypt password hash update query directly inside `data/app.sqlite`.
@@ -322,16 +322,18 @@ Access the dashboard at `https://yourdomain.com/admin`.
    - Upload official PDF Event Reports (renders a prominent "DOWNLOAD EVENT REPORT PDF" button on the user event modal).
    - Set events as Active or Archive past years.
 2. **Committee Directory** (`/admin/committee`):
-   - Manage the 11 executive committee members, academic year, department, bios, and LinkedIn/Instagram links.
-3. **Initium Carnival** (`/admin/initium`):
+   - Manage executive committee members across current and archived academic tenures, roles, departments, bios, and social links.
+3. **Achievements Showcase** (`/admin/achievements`):
+   - Manage inter-college awards, trophies, recipient lists, photos, and downloadable achievement PDF reports.
+4. **Initium Carnival** (`/admin/initium`):
    - Update flagship editions, headline artists, event categories, and total prize pool (currently set to **₹1 Lakh**).
-4. **NHMUN Diplomatic Wing** (`/admin/nhmun`):
+5. **NHMUN Diplomatic Wing** (`/admin/nhmun`):
    - Update Secretariat members, UN committees (DISEC, UNSC, etc.), and country matrix guidelines.
-5. **Wordplay Management** (`/admin/wordplay`):
+6. **Wordplay Management** (`/admin/wordplay`):
    - Schedule upcoming daily words, view dictionary definitions, and monitor wordsmith solve counts.
-6. **Photo Gallery Scrapbook** (`/admin/gallery` & `/admin/media`):
+7. **Photo Gallery Scrapbook** (`/admin/gallery` & `/admin/media`):
    - Create photo albums and upload event photos in batch.
-7. **Audit Provenance** (`/admin/audit-logs`):
+8. **Audit Provenance** (`/admin/audit-log`):
    - Inspect every administrative edit, deletion, or creation with timestamp, administrator ID, and exact action details.
 
 ---
