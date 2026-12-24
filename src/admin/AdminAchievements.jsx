@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
@@ -253,7 +254,7 @@ export const AdminAchievements = () => {
                     <td className="py-2.5 px-4">
                       {item.image_url ? (
                         <img
-                          src={item.image_url}
+                          src={withBase(item.image_url)}
                           alt={item.title}
                           className="w-12 h-12 object-cover rounded border border-slate-300"
                         />
@@ -273,7 +274,7 @@ export const AdminAchievements = () => {
                       )}
                       {item.report_pdf_url && (
                         <a
-                          href={item.report_pdf_url}
+                          href={withBase(item.report_pdf_url)}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-[10px] text-red-600 hover:text-red-700 font-mono mt-0.5"
@@ -381,7 +382,7 @@ export const AdminAchievements = () => {
                   ) : formData.image_url ? (
                     <div className="flex items-center gap-4 text-left">
                       <img
-                        src={formData.image_url}
+                        src={withBase(formData.image_url)}
                         alt="Preview"
                         className="w-20 h-20 object-cover rounded border border-slate-300"
                       />

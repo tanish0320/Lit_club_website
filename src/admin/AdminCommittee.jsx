@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
@@ -275,7 +276,7 @@ export const AdminCommittee = () => {
                     </td>
                     <td className="py-2.5 px-4">
                       <img
-                        src={m.photograph_url || 'https://via.placeholder.com/150'}
+                        src={withBase(m.photograph_url || 'https://via.placeholder.com/150')}
                         alt={m.name}
                         className="w-10 h-12 object-cover rounded border border-slate-300 bg-slate-100"
                       />
@@ -355,7 +356,7 @@ export const AdminCommittee = () => {
                   ) : formData.photograph_url ? (
                     <div className="flex flex-col sm:flex-row items-center gap-4 text-left">
                       <img
-                        src={formData.photograph_url}
+                        src={withBase(formData.photograph_url)}
                         alt="Preview"
                         className="w-20 h-24 object-cover rounded border-2 border-slate-900 shadow"
                       />

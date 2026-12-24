@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
@@ -87,7 +88,7 @@ export const AdminMedia = () => {
             <div key={item.id} className="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm flex flex-col justify-between group">
               <div className="h-32 bg-slate-100 flex items-center justify-center overflow-hidden relative">
                 {item.file_type.includes('image') ? (
-                  <img src={item.url} alt={item.alt_text} className="w-full h-full object-cover" />
+                  <img src={withBase(item.url)} alt={item.alt_text} className="w-full h-full object-cover" />
                 ) : (
                   <div className="font-bold font-mono text-xs text-slate-500 uppercase">📄 {item.file_type}</div>
                 )}

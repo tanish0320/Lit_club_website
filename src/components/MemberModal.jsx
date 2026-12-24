@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React from 'react';
 
 export const MemberModal = ({ member, onClose }) => {
@@ -16,7 +17,7 @@ export const MemberModal = ({ member, onClose }) => {
         <div className="flex items-start gap-space-md">
           <img
             className="w-24 h-28 object-cover border-2 border-[#1c1b1b] shadow-[3px_3px_0px_#1c1b1b] bg-surface-container"
-            src={member.photograph_url}
+            src={withBase(member.photograph_url)}
             alt={member.name}
           />
           <div className="flex-1">

@@ -1,5 +1,5 @@
 # Multi-stage production build for NHCE Literary Club Website
-FROM node:20-bookworm-slim AS builder
+FROM node:24-trixie-slim AS builder
 
 WORKDIR /app
 
@@ -12,13 +12,18 @@ RUN npm install
 # Copy source code and database
 COPY . .
 
+# URL sub-path the site is served under (from .env via docker-compose.yml).
+# Baked in at build time, so changing it needs a rebuild.
+ARG BASE_PATH=
+ENV BASE_PATH=$BASE_PATH
+
 # Build the client production assets into /dist
 RUN npm run build
 
 # -------------------------------------------------------------
 # Runner stage: lean, secure production image
 # -------------------------------------------------------------
-FROM node:20-bookworm-slim AS runner
+FROM node:24-trixie-slim AS runner
 
 WORKDIR /app
 

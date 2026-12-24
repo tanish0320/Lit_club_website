@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
@@ -97,14 +98,14 @@ export const InitiumSection = () => {
             <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
               {initiumData?.hero_poster_url && (
                 <a
-                  href={initiumData.hero_poster_url}
+                  href={withBase(initiumData.hero_poster_url)}
                   target="_blank"
                   rel="noreferrer"
                   className="block w-44 sm:w-52 bg-slate-950 border-2 border-[#111111] shadow-[5px_5px_0px_#111111] p-1.5 hover:scale-[1.03] transition-transform"
                   title={`Open ${initiumData.title} Poster`}
                 >
                   <img
-                    src={initiumData.hero_poster_url}
+                    src={withBase(initiumData.hero_poster_url)}
                     alt={`${initiumData.title} Official Poster`}
                     className="w-full h-56 sm:h-64 object-contain"
                   />
@@ -151,7 +152,7 @@ export const InitiumSection = () => {
               reports.map((rep, idx) => (
                 <a
                   key={idx}
-                  href={rep.url}
+                  href={withBase(rep.url)}
                   target="_blank"
                   rel="noreferrer"
                   download
@@ -162,7 +163,7 @@ export const InitiumSection = () => {
               ))
             ) : (
               <a
-                href={initiumData?.rules_pdf_url || '/uploads/initium-2026-report.pdf'}
+                href={withBase(initiumData?.rules_pdf_url || '/uploads/initium-2026-report.pdf')}
                 target="_blank"
                 rel="noreferrer"
                 download

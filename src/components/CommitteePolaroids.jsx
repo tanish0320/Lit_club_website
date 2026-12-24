@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { MemberModal } from './MemberModal';
@@ -111,7 +112,7 @@ export const CommitteePolaroids = () => {
                     <div className="w-full h-60 overflow-hidden border-2 border-[#111111] mb-4 bg-[#EBDCBF]">
                       <img
                         className="w-full h-full object-cover"
-                        src={m.photograph_url}
+                        src={withBase(m.photograph_url)}
                         alt={m.name}
                       />
                     </div>

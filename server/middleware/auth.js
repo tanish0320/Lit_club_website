@@ -1,6 +1,11 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'nhce_literary_club_secret_key_2025_prod';
+require('../config'); // loads .env
+
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET is not set. Add it to .env (generate one with: openssl rand -hex 48)');
+}
 
 const authenticateToken = (req, res, next) => {
   let token = null;

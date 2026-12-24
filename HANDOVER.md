@@ -38,7 +38,7 @@
 - **CORS & Cookies**: Enabled with cookie-parser for cross-origin and same-origin token handling
 
 ### Infrastructure & Containerization
-- **Containerization**: Multi-stage production `Dockerfile` (Node 20 Bookworm)
+- **Containerization**: Multi-stage production `Dockerfile` (Node 24 Trixie)
 - **Orchestration**: `docker-compose.yml` with host volume mapping for persistent state
 - **Production Asset Serving**: Express serves compiled `/dist` frontend assets directly in production, eliminating the need for a separate Node runtime for frontend hosting
 
@@ -102,13 +102,13 @@ Lit_club_website/
 
 Administrative access is gated behind JWT authentication. Roles supported: `ADMIN` and `EDITOR`.
 
-| Portal URL | Default Email | Default Password | Role |
-| :--- | :--- | :--- | :--- |
-| `https://<domain>/admin` | `admin@nhce.edu` | `Admin@123456` | **ADMIN** (Full CRUD + Audit Logs) |
-| `https://<domain>/admin` | `editor@nhce.edu` | `Editor@123456` | **EDITOR** (Content management) |
+| Portal URL | Email | Role |
+| :--- | :--- | :--- |
+| `https://<domain>/admin` | `admin@nhce.edu` | **ADMIN** (Full CRUD + Audit Logs) |
+| `https://<domain>/admin` | `editor@nhce.edu` | **EDITOR** (Content management) |
 
 > [!IMPORTANT]
-> **Production Password Rotation**: Immediately after deploying, log into `/admin` and update the administrative passwords, or run a bcrypt password hash update query directly inside `data/app.sqlite`.
+> **Passwords are never stored in this repository.** On a new database, `node server/db/seed.js` creates both accounts using `ADMIN_PASSWORD` / `EDITOR_PASSWORD` from `.env`, or prints random passwords once if those are empty.
 
 ---
 
@@ -186,7 +186,10 @@ Create an `.env` file in the project root:
 cat << 'EOF' > .env
 NODE_ENV=production
 PORT=5000
-JWT_SECRET=super_secret_jwt_key_nhce_litclub_prod_replace_this_string_randomly
+BASE_PATH=/extra-curricular/literary-club
+JWT_SECRET=<paste the output of: openssl rand -hex 48>
+DATA_DIR=/path/outside/the/repo/data
+UPLOADS_DIR=/path/outside/the/repo/uploads
 EOF
 ```
 
@@ -278,9 +281,10 @@ All mutable state in this application resides in two host-mapped directories:
 These directories are declared as volumes in `docker-compose.yml`:
 ```yaml
 volumes:
-  - ./data:/app/data
-  - ./public/uploads:/app/public/uploads
+  - ${DATA_DIR:-./data}:/app/data
+  - ${UPLOADS_DIR:-./public/uploads}:/app/public/uploads
 ```
+The database is not stored in Git. On the server, set `DATA_DIR` and `UPLOADS_DIR` in `.env` to folders outside the Git checkout, and back up those folders (adjust the script below).
 Even if the Docker container is destroyed, upgraded, or rebuilt, **no data is ever lost**.
 
 ### Automated Daily Backup Script

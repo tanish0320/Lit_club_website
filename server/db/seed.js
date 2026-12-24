@@ -1,5 +1,15 @@
+require('../config'); // loads .env
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { initSchema, getOne, execute } = require('./index');
+
+// Use the password from the environment, or generate a random one and print it once.
+const initialPassword = (envName, email) => {
+  if (process.env[envName]) return process.env[envName];
+  const password = crypto.randomBytes(12).toString('base64url');
+  console.log(`Generated password for ${email}: ${password}  (save it now, it is not shown again)`);
+  return password;
+};
 
 const seed = async () => {
   try {
@@ -8,13 +18,13 @@ const seed = async () => {
     // 1. Seed Users
     const adminExists = await getOne('SELECT id FROM users WHERE email = ?', ['admin@nhce.edu']);
     if (!adminExists) {
-      const adminHash = await bcrypt.hash('Admin@123456', 10);
+      const adminHash = await bcrypt.hash(initialPassword('ADMIN_PASSWORD', 'admin@nhce.edu'), 10);
       await execute(
         'INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)',
         ['Lit Club Admin', 'admin@nhce.edu', adminHash, 'ADMIN']
       );
 
-      const editorHash = await bcrypt.hash('Editor@123456', 10);
+      const editorHash = await bcrypt.hash(initialPassword('EDITOR_PASSWORD', 'editor@nhce.edu'), 10);
       await execute(
         'INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)',
         ['Lit Club Editor', 'editor@nhce.edu', editorHash, 'EDITOR']

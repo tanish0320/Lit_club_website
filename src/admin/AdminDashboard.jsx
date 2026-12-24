@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { EventDetailModal } from '../components/EventDetailModal';
@@ -95,7 +96,7 @@ export const AdminDashboard = () => {
                   <div className="relative w-full h-36 bg-slate-900 rounded border border-slate-200 overflow-hidden mb-3">
                     {ev.poster_url ? (
                       <img
-                        src={ev.poster_url}
+                        src={withBase(ev.poster_url)}
                         alt={ev.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />

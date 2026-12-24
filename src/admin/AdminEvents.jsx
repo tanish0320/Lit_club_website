@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
@@ -320,7 +321,7 @@ export const AdminEvents = () => {
                     <td className="py-2.5 px-4">
                       {ev.poster_url ? (
                         <img
-                          src={ev.poster_url}
+                          src={withBase(ev.poster_url)}
                           alt={ev.title}
                           onClick={() => setSelectedPreviewEvent(ev)}
                           className="w-12 h-14 object-cover rounded border border-slate-300 bg-slate-900 cursor-pointer hover:opacity-80 transition-opacity"
@@ -341,7 +342,7 @@ export const AdminEvents = () => {
                       </button>
                       {ev.report_pdf_url && (
                         <a
-                          href={ev.report_pdf_url}
+                          href={withBase(ev.report_pdf_url)}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-[10px] text-red-600 hover:text-red-700 font-mono mt-0.5"
@@ -480,7 +481,7 @@ export const AdminEvents = () => {
                   ) : formData.poster_url ? (
                     <div className="flex flex-col sm:flex-row items-center gap-4 text-left">
                       <img
-                        src={formData.poster_url}
+                        src={withBase(formData.poster_url)}
                         alt="Event Poster Preview"
                         className="w-24 h-32 object-cover rounded border-2 border-slate-900 shadow"
                       />

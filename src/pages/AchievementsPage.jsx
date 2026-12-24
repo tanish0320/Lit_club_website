@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { Trophy, Award, Calendar, Users, Sparkles, X, FileText } from 'lucide-react';
@@ -155,7 +156,7 @@ export const AchievementsPage = () => {
                       <div className="w-full h-56 relative mb-5 overflow-hidden border-2 border-[#111111] bg-slate-950 shadow-[3px_3px_0px_#111111] flex items-center justify-center">
                         {item.image_url ? (
                           <img
-                            src={item.image_url}
+                            src={withBase(item.image_url)}
                             alt={item.title}
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                             loading="lazy"
@@ -277,7 +278,7 @@ export const AchievementsPage = () => {
               {selectedItem.image_url && (
                 <div className="w-full border-2 border-[#111111] shadow-[4px_4px_0px_#111111] bg-slate-950 overflow-hidden">
                   <img
-                    src={selectedItem.image_url}
+                    src={withBase(selectedItem.image_url)}
                     alt={selectedItem.title}
                     className="w-full max-h-[420px] object-contain mx-auto"
                   />
@@ -314,7 +315,7 @@ export const AchievementsPage = () => {
               {selectedItem.report_pdf_url && (
                 <div className="pt-1">
                   <a
-                    href={selectedItem.report_pdf_url}
+                    href={withBase(selectedItem.report_pdf_url)}
                     target="_blank"
                     rel="noreferrer"
                     download

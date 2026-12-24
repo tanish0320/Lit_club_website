@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { useToast } from '../context/ToastContext';
@@ -114,14 +115,14 @@ export const NHMUNSection = () => {
 
           {nhmunData?.hero_media_url && (
             <a
-              href={nhmunData.hero_media_url}
+              href={withBase(nhmunData.hero_media_url)}
               target="_blank"
               rel="noreferrer"
               className="block w-48 sm:w-56 shrink-0 bg-slate-950 border-2 border-slate-600 shadow-[6px_6px_0px_#00B4E6] p-1.5 hover:scale-[1.03] transition-transform"
               title="Open NHMUN Official Poster"
             >
               <img
-                src={nhmunData.hero_media_url}
+                src={withBase(nhmunData.hero_media_url)}
                 alt={`${nhmunData.title || 'NHMUN'} Official Poster`}
                 className="w-full h-56 sm:h-64 object-contain"
               />
@@ -176,7 +177,7 @@ export const NHMUNSection = () => {
           <div className="flex flex-wrap items-center gap-3">
             {secretariat.reportPdfUrl && (
               <a
-                href={secretariat.reportPdfUrl}
+                href={withBase(secretariat.reportPdfUrl)}
                 target="_blank"
                 rel="noreferrer"
                 download
@@ -187,7 +188,7 @@ export const NHMUNSection = () => {
             )}
             {secretariat.orientationReportUrl && (
               <a
-                href={secretariat.orientationReportUrl}
+                href={withBase(secretariat.orientationReportUrl)}
                 target="_blank"
                 rel="noreferrer"
                 download

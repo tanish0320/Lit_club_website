@@ -13,3 +13,4 @@ litclub_website.zip
 /*.docx
 /Screenshot*.png
 /WhatsApp*.jpeg
+data/*.sqlite*

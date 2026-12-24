@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 
@@ -122,7 +123,7 @@ export const PosterWall = ({ onSelectEvent }) => {
                       <div className="w-full h-80 sm:h-96 md:h-[420px] flex items-center justify-center p-2 bg-gradient-to-b from-slate-900 to-black">
                         {ev.poster_url ? (
                           <img
-                            src={ev.poster_url}
+                            src={withBase(ev.poster_url)}
                             alt={`${ev.title} Poster`}
                             className="max-h-full max-w-full w-auto h-auto object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]"
                             loading="lazy"

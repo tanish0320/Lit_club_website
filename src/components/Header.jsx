@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
@@ -26,7 +27,7 @@ export const Header = () => {
         {/* LEFT: Publication Masthead Brand */}
         <Link to="/" className="flex items-center gap-3.5 group shrink-0">
           <img
-            src="/uploads/club-logo.png"
+            src={withBase('/uploads/club-logo.png')}
             alt="Literary Club Logo"
             className="h-11 sm:h-12 w-auto object-contain border-2 border-[#111111] shadow-[3px_3px_0px_#111111] bg-black transition-transform group-hover:scale-105"
           />

@@ -7,6 +7,9 @@ const { logAudit } = require('../middleware/audit');
 
 const router = express.Router();
 
+const { BASE_PATH } = require('../config');
+const COOKIE_PATH = BASE_PATH || '/';
+
 // Simple in-memory rate limiter for login
 const loginAttempts = new Map();
 
@@ -63,7 +66,8 @@ router.post('/login', rateLimitLogin, async (req, res) => {
     res.cookie('token', token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.COOKIE_SECURE === 'true',
+      secure: req.secure, // true when Apache forwards an HTTPS request (needs 'trust proxy')
+      path: COOKIE_PATH, // keep the cookie scoped to the club site
       maxAge: 8 * 3600 * 1000
     });
 
@@ -98,7 +102,7 @@ router.post('/logout', authenticateToken, async (req, res) => {
   if (req.user) {
     await logAudit(req.user.id, req.user.name, 'LOGOUT', 'USER', req.user.id, 'User logged out');
   }
-  res.clearCookie('token');
+  res.clearCookie('token', { path: COOKIE_PATH });
   return res.json({ message: 'Logged out successfully' });
 });
 

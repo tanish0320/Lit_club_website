@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import { BASE_PATH } from './utils/paths';
 import './index.css';
 
 class ErrorBoundary extends React.Component {
@@ -44,7 +45,7 @@ class ErrorBoundary extends React.Component {
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={BASE_PATH || '/'}>
         <App />
       </BrowserRouter>
     </ErrorBoundary>

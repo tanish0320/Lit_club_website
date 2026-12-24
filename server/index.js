@@ -1,3 +1,4 @@
+const { BASE_PATH } = require('./config'); // loads .env first - keep this line at the top
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
@@ -23,6 +24,18 @@ const PORT = process.env.PORT || 5000;
 
 // Trust Nginx reverse proxy headers (X-Forwarded-For / X-Forwarded-Proto)
 app.set('trust proxy', 1);
+
+// Accept URLs both with and without the BASE_PATH prefix (set in .env). Apache strips it,
+// but direct requests (e.g. curl http://127.0.0.1:5000<BASE_PATH>/) keep it.
+if (BASE_PATH) {
+  app.use((req, res, next) => {
+    if (req.url === BASE_PATH || req.url.startsWith(BASE_PATH + '/') || req.url.startsWith(BASE_PATH + '?')) {
+      req.url = req.url.slice(BASE_PATH.length) || '/';
+      if (req.url.startsWith('?')) req.url = '/' + req.url;
+    }
+    next();
+  });
+}
 
 // Middleware setup
 app.use(cors({

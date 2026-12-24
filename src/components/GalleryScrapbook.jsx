@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { LightboxModal } from './LightboxModal';
@@ -111,7 +112,7 @@ export const GalleryScrapbook = ({ showAll = false }) => {
                   <div className="relative h-64 overflow-hidden border-2 border-[#111111] bg-[#EBDCBF]">
                     <img
                       className="w-full h-full object-cover"
-                      src={item.url}
+                      src={withBase(item.url)}
                       alt={item.title || item.alt_text || 'Scrapbook photo'}
                       loading="lazy"
                     />

@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React from 'react';
 
 export const LightboxModal = ({ photo, onClose }) => {
@@ -16,7 +17,7 @@ export const LightboxModal = ({ photo, onClose }) => {
         <div className="relative max-h-[60vh] overflow-hidden border-2 border-[#1c1b1b] bg-black mb-space-sm">
           <img
             className="w-full h-full object-contain max-h-[55vh] mx-auto"
-            src={photo.url}
+            src={withBase(photo.url)}
             alt={photo.alt_text || 'Photo view'}
           />
         </div>

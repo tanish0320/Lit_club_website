@@ -1,3 +1,4 @@
+import { withBase } from './paths';
 // API Client Helper for Public & Admin HTTP Requests
 
 const getHeaders = (isJson = true) => {
@@ -14,14 +15,14 @@ const getHeaders = (isJson = true) => {
 
 export const api = {
   async get(url) {
-    const res = await fetch(url, { headers: getHeaders() });
+    const res = await fetch(withBase(url), { headers: getHeaders() });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch data');
     return data;
   },
 
   async post(url, body) {
-    const res = await fetch(url, {
+    const res = await fetch(withBase(url), {
       method: 'POST',
       headers: getHeaders(true),
       body: JSON.stringify(body)
@@ -32,7 +33,7 @@ export const api = {
   },
 
   async put(url, body) {
-    const res = await fetch(url, {
+    const res = await fetch(withBase(url), {
       method: 'PUT',
       headers: getHeaders(true),
       body: JSON.stringify(body)
@@ -43,7 +44,7 @@ export const api = {
   },
 
   async delete(url) {
-    const res = await fetch(url, {
+    const res = await fetch(withBase(url), {
       method: 'DELETE',
       headers: getHeaders()
     });
@@ -54,7 +55,7 @@ export const api = {
 
   async upload(url, formData) {
     const headers = getHeaders(false); // Let browser set Content-Type header with boundary
-    const res = await fetch(url, {
+    const res = await fetch(withBase(url), {
       method: 'POST',
       headers,
       body: formData

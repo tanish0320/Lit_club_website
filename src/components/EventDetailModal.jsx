@@ -1,3 +1,4 @@
+import { withBase } from '../utils/paths';
 import React from 'react';
 import { Calendar, MapPin, Award, ExternalLink, FileText } from 'lucide-react';
 
@@ -35,7 +36,7 @@ export const EventDetailModal = ({ event, onClose }) => {
           {event.poster_url ? (
             <div className="w-full bg-slate-950 rounded-lg border-2 border-slate-900 shadow-[4px_4px_0px_#111111] p-3 flex flex-col items-center justify-center relative">
               <img
-                src={event.poster_url}
+                src={withBase(event.poster_url)}
                 alt={`${event.title} Poster`}
                 className="max-h-[580px] w-auto max-w-full object-contain rounded shadow-lg"
               />
@@ -44,7 +45,7 @@ export const EventDetailModal = ({ event, onClose }) => {
                   Official Poster Artwork
                 </span>
                 <a
-                  href={event.poster_url}
+                  href={withBase(event.poster_url)}
                   target="_blank"
                   rel="noreferrer"
                   className="text-[11px] font-mono font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
@@ -130,7 +131,7 @@ export const EventDetailModal = ({ event, onClose }) => {
           {event.report_pdf_url && (
             <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
               <a
-                href={event.report_pdf_url}
+                href={withBase(event.report_pdf_url)}
                 target="_blank"
                 rel="noreferrer"
                 download
